@@ -1,73 +1,73 @@
 [
  {
   "id": "bwm-01-s1",
-  "kind": "wan",
+  "kind": "zwan",
   "ratio": "9:16",
   "prompt": "Cinematic office in Indian startup, warm evening light. A sleek humanoid robot in a crisp white shirt and ID badge sits at a desk with a laptop, typing fast. Coworkers glance over, amused. Handheld camera, shallow depth of field, realistic."
  },
  {
   "id": "bwm-01-s2",
-  "kind": "wan",
+  "kind": "zwan",
   "ratio": "9:16",
   "prompt": "Same office. The robot at the desk is handed a steaming cup of masala chai by a colleague; it pauses, tilts its head, politely pushes the cup away and keeps typing. Comedic timing, realistic, 35mm film look."
  },
  {
   "id": "bwm-01-s3",
-  "kind": "wan",
+  "kind": "zwan",
   "ratio": "9:16",
   "prompt": "Close-up of a laptop screen showing a clean dashboard where tasks tick from \"pending\" to \"done\" one after another in green; soft office background blur. No readable brand names."
  },
  {
   "id": "bwm-01-s4",
-  "kind": "wan",
+  "kind": "zwan",
   "ratio": "9:16",
   "prompt": "Wide shot: the office empties at night, lights off one by one, only the robot's desk lamp still on, robot still working. Moody blue tones, slow push-in."
  },
  {
   "id": "bwm-02-s1",
-  "kind": "wan",
+  "kind": "zwan",
   "ratio": "9:16",
   "prompt": "Macro shot of masala chai boiling in a steel pan on a gas stove, milk rising, cardamom and ginger, steam swirling, warm kitchen light. Slow motion."
  },
  {
   "id": "bwm-02-s2",
-  "kind": "wan",
+  "kind": "zwan",
   "ratio": "9:16",
   "prompt": "Over-the-shoulder shot of a young Indian founder at a laptop at night, screen glow on face, typing quickly; the screen shows abstract app wireframes assembling themselves. No readable text."
  },
  {
   "id": "bwm-02-s3",
-  "kind": "wan",
+  "kind": "zwan",
   "ratio": "9:16",
   "prompt": "Chai being poured from height into a glass cup in slow motion, steam rising, kitchen window light."
  },
  {
   "id": "bwm-02-s4",
-  "kind": "wan",
+  "kind": "zwan",
   "ratio": "9:16",
   "prompt": "A phone on a wooden table lights up; a colourful habit-tracker app scrolls by itself on screen; a hand picks up the phone and the cup of chai next to it. Realistic, shallow depth of field."
  },
  {
   "id": "bwm-03-s1",
-  "kind": "wan",
+  "kind": "zwan",
   "ratio": "9:16",
   "prompt": "Boardroom in a glass office tower, executives around a table nodding at a big screen with an abstract glowing AI orb; confident mood; cinematic, cool tones."
  },
  {
   "id": "bwm-03-s2",
-  "kind": "wan",
+  "kind": "zwan",
   "ratio": "9:16",
   "prompt": "Same team weeks later: messy whiteboard full of crossed-out sticky notes, tired faces, cold coffee cups, a stalled progress bar on a screen. Realistic, muted colours."
  },
  {
   "id": "bwm-03-s3",
-  "kind": "wan",
+  "kind": "zwan",
   "ratio": "9:16",
   "prompt": "Top-down shot of a hand drawing one simple flowchart with three boxes and arrows on a clean whiteboard, marker squeaking. Bright, clean light."
  },
  {
   "id": "bwm-03-s4",
-  "kind": "wan",
+  "kind": "zwan",
   "ratio": "9:16",
   "prompt": "The team from s2 now relaxed, watching a screen where a single workflow runs smoothly with green checkmarks; one person high-fives another. Warm light."
  }
