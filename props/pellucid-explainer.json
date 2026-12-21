@@ -1,0 +1,271 @@
+{
+ "fps": 30,
+ "lead": 0.4,
+ "music": "music/pumpupthemind-creative-technology-showreel-241274.mp3",
+ "scenes": [
+  {
+   "vo": "s01",
+   "dur": 9.52,
+   "caption": "Every P&ID hides an afternoon of work: tagging equipment, tracing lines, building the instrument index, checking for missing relief valves.",
+   "frames": [
+    {
+     "img": "01-landing",
+     "at": 0
+    }
+   ],
+   "from": [
+    0,
+    0,
+    3200
+   ],
+   "to": [
+    500,
+    150,
+    2200
+   ]
+  },
+  {
+   "vo": "s02",
+   "dur": 12.95,
+   "caption": "Pellucid reads the drawing for you. Upload a dense ISA-5.1 P&ID and in seconds every unit, line, instrument and safety device is catalogued and scored.",
+   "frames": [
+    {
+     "img": "05-summary",
+     "at": 0
+    }
+   ],
+   "from": [
+    0,
+    0,
+    3200
+   ],
+   "to": [
+    540,
+    110,
+    2140
+   ],
+   "chip": "Extract"
+  },
+  {
+   "vo": "s03",
+   "dur": 9.05,
+   "caption": "It runs a first HAZOP-lite safety pass, flagging what to verify before you sign off. Like a knock-out drum with no relief device.",
+   "frames": [
+    {
+     "img": "05-summary",
+     "at": 0
+    }
+   ],
+   "from": [
+    440,
+    400,
+    2240
+   ],
+   "to": [
+    440,
+    560,
+    2240
+   ],
+   "chip": "Extract"
+  },
+  {
+   "vo": "s04",
+   "dur": 5.4,
+   "caption": "Your equipment list, line list and instrument index are ready to export to CSV.",
+   "frames": [
+    {
+     "img": "06-registers",
+     "at": 0
+    }
+   ],
+   "from": [
+    300,
+    0,
+    2600
+   ],
+   "to": [
+    540,
+    60,
+    2140
+   ],
+   "chip": "Extract"
+  },
+  {
+   "vo": "s05",
+   "dur": 8.49,
+   "caption": "Then the drawing becomes a living process graph. Click the reactor to see its service, connections, instruments and safety devices.",
+   "frames": [
+    {
+     "img": "10-graph",
+     "at": 0
+    },
+    {
+     "img": "21-r101-details",
+     "at": 1.8
+    }
+   ],
+   "from": [
+    0,
+    0,
+    3200
+   ],
+   "to": [
+    1240,
+    90,
+    1960
+   ],
+   "chip": "Understand"
+  },
+  {
+   "vo": "s06",
+   "dur": 2.86,
+   "caption": "Trace upstream or downstream in one click.",
+   "frames": [
+    {
+     "img": "30-trace-down",
+     "at": 0
+    }
+   ],
+   "from": [
+    600,
+    380,
+    2240
+   ],
+   "to": [
+    700,
+    520,
+    1940
+   ],
+   "chip": "Understand"
+  },
+  {
+   "vo": "s07",
+   "dur": 6.19,
+   "caption": "Every item is grounded to the original sheet with a confidence score, so you can verify it on sight.",
+   "frames": [
+    {
+     "img": "22-r101-xray",
+     "at": 0
+    }
+   ],
+   "from": [
+    0,
+    150,
+    2400
+   ],
+   "to": [
+    0,
+    330,
+    1940
+   ],
+   "chip": "Understand"
+  },
+  {
+   "vo": "s08",
+   "dur": 5.31,
+   "caption": "Or just ask: “What feeds R-101?” Pellucid answers straight from the graph.",
+   "frames": [
+    {
+     "img": "31-ask-typed",
+     "at": 0
+    },
+    {
+     "img": "32-ask-answer",
+     "at": 2.2
+    }
+   ],
+   "from": [
+    560,
+    40,
+    2080
+   ],
+   "to": [
+    660,
+    70,
+    1920
+   ],
+   "chip": "Understand"
+  },
+  {
+   "vo": "s09",
+   "dur": 5.83,
+   "caption": "Stream live telemetry, trip an anomaly, and watch the safety engine log the incident.",
+   "frames": [
+    {
+     "img": "33-live-0",
+     "at": 0.0
+    },
+    {
+     "img": "33-live-1",
+     "at": 0.5
+    },
+    {
+     "img": "33-live-2",
+     "at": 1.0
+    },
+    {
+     "img": "33-live-3",
+     "at": 1.5
+    },
+    {
+     "img": "34-anom-0",
+     "at": 2.0
+    },
+    {
+     "img": "34-anom-1",
+     "at": 2.55
+    },
+    {
+     "img": "34-anom-2",
+     "at": 3.1
+    },
+    {
+     "img": "34-anom-3",
+     "at": 3.6500000000000004
+    },
+    {
+     "img": "34-anom-4",
+     "at": 4.2
+    },
+    {
+     "img": "34-anom-5",
+     "at": 4.75
+    }
+   ],
+   "from": [
+    1280,
+    150,
+    1920
+   ],
+   "to": [
+    1280,
+    720,
+    1920
+   ],
+   "chip": "Monitor",
+   "capTop": true
+  },
+  {
+   "vo": "s10",
+   "dur": 7.3,
+   "caption": "Pellucid. See the process, not the paper.",
+   "frames": [
+    {
+     "img": "01-landing",
+     "at": 0
+    }
+   ],
+   "from": [
+    0,
+    0,
+    3200
+   ],
+   "to": [
+    0,
+    0,
+    3200
+   ],
+   "end": true
+  }
+ ]
+}

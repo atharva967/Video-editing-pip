@@ -11,6 +11,7 @@ import { CharDhamV2, type CharDhamProps } from "./travel/CharDhamV2";
 import { TravelReel, type TravelProps } from "./travel/TravelReel";
 import { LeadEngineDemo, leadEngineFrames, type LeadEngineProps } from "./leadengine/LeadEngineDemo";
 import { ScreenDemo, totalFrames as screenDemoFrames, type ScreenDemoProps } from "./screendemo/ScreenDemo";
+import { PellucidExplainer, pellucidFrames, type PellucidProps } from "./pellucid/PellucidExplainer";
 
 // Defaults only matter in Studio before a props file is picked; renders always pass --props.
 const SCREENDEMO_DEFAULTS: ScreenDemoProps = {
@@ -31,6 +32,16 @@ export const RemotionRoot: React.FC = () => (
     height={1080}
     defaultProps={SCREENDEMO_DEFAULTS}
     calculateMetadata={({ props }) => ({ durationInFrames: screenDemoFrames(props), fps: props.fps })}
+  />
+  <Composition
+    id="PellucidExplainer"
+    component={PellucidExplainer}
+    durationInFrames={300}
+    fps={30}
+    width={1920}
+    height={1080}
+    defaultProps={{ scenes: [], lead: 0.4, fps: 30 } as PellucidProps}
+    calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, pellucidFrames(props)), fps: props.fps })}
   />
   <Composition
     id="LeadEngineDemo"
