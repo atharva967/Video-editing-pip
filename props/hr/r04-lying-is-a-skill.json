@@ -1,0 +1,103 @@
+{
+ "id": "r04-lying-is-a-skill",
+ "fps": 30,
+ "dur": 49.5,
+ "hook": "When the sales guy explains why lying is a skill 💼",
+ "hookHi": "lying is a skill",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 0.5,
+   "t1": 5.0,
+   "text": "Lying also requires skill I guess"
+  },
+  {
+   "t0": 6.5,
+   "t1": 8.5,
+   "text": "I think YOU will be the best liar among us 👀"
+  },
+  {
+   "t0": 8.5,
+   "t1": 12.5,
+   "text": "Me? Why do you think so?"
+  },
+  {
+   "t0": 12.5,
+   "t1": 15.5,
+   "text": "Just guessing… you said lying is a skill"
+  },
+  {
+   "t0": 15.5,
+   "t1": 19.5,
+   "text": "Never knew lying could be a positive thing"
+  },
+  {
+   "t0": 19.5,
+   "t1": 24.0,
+   "text": "It's a skill if you can convince your clients 💼"
+  },
+  {
+   "t0": 24.5,
+   "t1": 29.0,
+   "text": "I think I am that skilled"
+  },
+  {
+   "t0": 29.5,
+   "t1": 34.0,
+   "text": "That is how you bring in more clients!"
+  },
+  {
+   "t0": 41.5,
+   "t1": 44.5,
+   "text": "Manjot, I hope this isn't giving a bad message to everybody 😭"
+  },
+  {
+   "t0": 44.5,
+   "t1": 47.5,
+   "text": "No no, lying in a good way…"
+  },
+  {
+   "t0": 47.5,
+   "t1": 49.5,
+   "text": "I don't know a good way 😂"
+  }
+ ],
+ "punches": [
+  {
+   "t": 6.5
+  },
+  {
+   "t": 41.5
+  }
+ ],
+ "stickers": [
+  {
+   "t": 7.5,
+   "emoji": "👀",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 30.5,
+   "emoji": "💼",
+   "x": 830,
+   "y": 1100
+  },
+  {
+   "t": 42.5,
+   "emoji": "😭",
+   "x": 60,
+   "y": 1090
+  },
+  {
+   "t": 48.0,
+   "emoji": "🤣",
+   "x": 840,
+   "y": 500
+  }
+ ],
+ "music": "Monkeys_Spinning_Monkeys",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0
+}

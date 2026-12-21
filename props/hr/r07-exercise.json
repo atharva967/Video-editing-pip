@@ -1,0 +1,87 @@
+{
+ "id": "r07-exercise",
+ "fps": 30,
+ "dur": 55.0,
+ "hook": "Two truths & a lie: \"I exercise every day\" 🏋️",
+ "hookHi": "every day",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 2.0,
+   "t1": 6.0,
+   "text": "I do exercise every day 🏋️"
+  },
+  {
+   "t0": 6.0,
+   "t1": 9.0,
+   "text": "I go for swimming"
+  },
+  {
+   "t0": 9.0,
+   "t1": 13.5,
+   "text": "And Priyanka, I know that…"
+  },
+  {
+   "t0": 23.0,
+   "t1": 27.5,
+   "text": "And third, I like travelling"
+  },
+  {
+   "t0": 31.0,
+   "t1": 35.5,
+   "text": "Want me to tell you the lie?"
+  },
+  {
+   "t0": 36.0,
+   "t1": 40.5,
+   "text": "You have to put in a little effort!"
+  },
+  {
+   "t0": 46.0,
+   "t1": 49.0,
+   "text": "I think the first one is a lie"
+  },
+  {
+   "t0": 49.0,
+   "t1": 52.0,
+   "text": "You're working the whole day…"
+  },
+  {
+   "t0": 52.0,
+   "t1": 55.0,
+   "text": "So WHEN are you exercising? 🤔"
+  }
+ ],
+ "punches": [
+  {
+   "t": 10.0
+  },
+  {
+   "t": 52.0
+  }
+ ],
+ "stickers": [
+  {
+   "t": 10.0,
+   "emoji": "😂",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 47.0,
+   "emoji": "🧐",
+   "x": 830,
+   "y": 1100
+  },
+  {
+   "t": 52.5,
+   "emoji": "🤣",
+   "x": 60,
+   "y": 1090
+  }
+ ],
+ "music": "Run_Amok",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0
+}

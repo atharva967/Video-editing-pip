@@ -1,0 +1,82 @@
+{
+ "id": "r05-delegation",
+ "fps": 30,
+ "dur": 32.0,
+ "hook": "Corporate delegation in 30 seconds",
+ "hookHi": "delegation",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 1.0,
+   "t1": 5.5,
+   "text": "I'd recommend Manjot goes first…"
+  },
+  {
+   "t0": 11.0,
+   "t1": 12.0,
+   "text": "I will go last"
+  },
+  {
+   "t0": 12.0,
+   "t1": 14.0,
+   "text": "No, YOU will go first"
+  },
+  {
+   "t0": 14.0,
+   "t1": 16.0,
+   "text": "I will go last!"
+  },
+  {
+   "t0": 16.0,
+   "t1": 19.0,
+   "text": "You are organising this, right?"
+  },
+  {
+   "t0": 19.0,
+   "t1": 21.0,
+   "text": "So you should be the first one"
+  },
+  {
+   "t0": 21.0,
+   "t1": 23.0,
+   "text": "I thought this would be teamwork 🥲"
+  },
+  {
+   "t0": 23.0,
+   "t1": 27.5,
+   "text": "It IS teamwork… I just gave you the responsibility to lead from the front 😌"
+  }
+ ],
+ "punches": [
+  {
+   "t": 12.0
+  },
+  {
+   "t": 21.0
+  }
+ ],
+ "stickers": [
+  {
+   "t": 13.0,
+   "emoji": "👉",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 21.5,
+   "emoji": "🥲",
+   "x": 830,
+   "y": 1100
+  },
+  {
+   "t": 26.0,
+   "emoji": "😌",
+   "x": 60,
+   "y": 1090
+  }
+ ],
+ "music": "Fluffing_a_Duck",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0
+}

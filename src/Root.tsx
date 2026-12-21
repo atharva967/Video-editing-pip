@@ -12,6 +12,7 @@ import { TravelReel, type TravelProps } from "./travel/TravelReel";
 import { LeadEngineDemo, leadEngineFrames, type LeadEngineProps } from "./leadengine/LeadEngineDemo";
 import { ScreenDemo, totalFrames as screenDemoFrames, type ScreenDemoProps } from "./screendemo/ScreenDemo";
 import { PellucidExplainer, pellucidFrames, type PellucidProps } from "./pellucid/PellucidExplainer";
+import { HrReel, hrReelFrames, type HrReelProps } from "./hr/HrReel";
 
 // Defaults only matter in Studio before a props file is picked; renders always pass --props.
 const SCREENDEMO_DEFAULTS: ScreenDemoProps = {
@@ -32,6 +33,16 @@ export const RemotionRoot: React.FC = () => (
     height={1080}
     defaultProps={SCREENDEMO_DEFAULTS}
     calculateMetadata={({ props }) => ({ durationInFrames: screenDemoFrames(props), fps: props.fps })}
+  />
+  <Composition
+    id="HrReel"
+    component={HrReel}
+    durationInFrames={300}
+    fps={30}
+    width={1080}
+    height={1920}
+    defaultProps={{ id: "", fps: 30, dur: 5, hook: "", captions: [], punches: [], stickers: [], music: "Sneaky_Snitch" } as HrReelProps}
+    calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, hrReelFrames(props)), fps: props.fps })}
   />
   <Composition
     id="PellucidExplainer"

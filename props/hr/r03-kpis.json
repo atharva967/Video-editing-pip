@@ -1,0 +1,58 @@
+{
+ "id": "r03-kpis",
+ "fps": 30,
+ "dur": 20.5,
+ "hook": "HR: \"Lying won't affect your KPIs\"",
+ "hookHi": "KPIs",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 0.5,
+   "t1": 5.0,
+   "text": "We want to find out who the better liars are"
+  },
+  {
+   "t0": 5.5,
+   "t1": 10.0,
+   "text": "That's a separate part of this game…"
+  },
+  {
+   "t0": 10.5,
+   "t1": 14.5,
+   "text": "It will NOT be part of your KPIs 😂"
+  },
+  {
+   "t0": 14.5,
+   "t1": 16.5,
+   "text": "Not a matter of KPIs"
+  },
+  {
+   "t0": 16.5,
+   "t1": 20.5,
+   "text": "Thanks for clarifying that 🙏"
+  }
+ ],
+ "punches": [
+  {
+   "t": 11.0
+  }
+ ],
+ "stickers": [
+  {
+   "t": 11.5,
+   "emoji": "😂",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 17.5,
+   "emoji": "🙏",
+   "x": 830,
+   "y": 1100
+  }
+ ],
+ "music": "Scheming_Weasel_faster",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0
+}
