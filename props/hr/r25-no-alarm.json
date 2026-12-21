@@ -1,0 +1,92 @@
+{
+ "id": "r25-no-alarm",
+ "fps": 30,
+ "dur": 59.0,
+ "hook": "\"I can wake up without an alarm\" ⏰",
+ "hookHi": "without an alarm",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 3.0,
+   "t1": 7.0,
+   "text": "1️⃣ I have played tennis professionally 🎾"
+  },
+  {
+   "t0": 7.0,
+   "t1": 11.5,
+   "text": "2️⃣ I've watched the same movie five times"
+  },
+  {
+   "t0": 13.0,
+   "t1": 17.5,
+   "text": "3️⃣ I can wake up in the morning without an alarm ⏰"
+  },
+  {
+   "t0": 31.9,
+   "t1": 36.4,
+   "text": "Not everyone, Manjot sir, not everyone 😴"
+  },
+  {
+   "t0": 37.6,
+   "t1": 40.0,
+   "text": "After ten years of life, you'll see… 😂"
+  },
+  {
+   "t0": 40.0,
+   "t1": 44.5,
+   "text": "I think the third one is the lie, right?"
+  },
+  {
+   "t0": 44.5,
+   "t1": 46.8,
+   "text": "Yeah, yeah, the third one"
+  },
+  {
+   "t0": 46.8,
+   "t1": 48.8,
+   "text": "So you are a professional tennis player? 🎾"
+  },
+  {
+   "t0": 48.8,
+   "t1": 53.3,
+   "text": "In school, then college… then I stopped"
+  },
+  {
+   "t0": 56.7,
+   "t1": 59.0,
+   "text": "Then you joined TechnoTribes 😌"
+  }
+ ],
+ "punches": [
+  {
+   "t": 31.9
+  },
+  {
+   "t": 56.7
+  }
+ ],
+ "stickers": [
+  {
+   "t": 14.0,
+   "emoji": "⏰",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 32.5,
+   "emoji": "😴",
+   "x": 830,
+   "y": 1100
+  },
+  {
+   "t": 57.0,
+   "emoji": "😌",
+   "x": 60,
+   "y": 1090
+  }
+ ],
+ "music": "Carefree",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0
+}

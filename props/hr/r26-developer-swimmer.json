@@ -1,0 +1,104 @@
+{
+ "id": "r26-developer-swimmer",
+ "fps": 30,
+ "dur": 53.0,
+ "hook": "\"A developer can't be a swimmer\" 🏊",
+ "hookHi": "developer",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 0.0,
+   "t1": 3.0,
+   "text": "1️⃣ I have skipped nursery"
+  },
+  {
+   "t0": 3.0,
+   "t1": 6.0,
+   "text": "2️⃣ I am a Kathak dancer 💃"
+  },
+  {
+   "t0": 6.0,
+   "t1": 10.5,
+   "text": "3️⃣ I am very good at swimming 🏊"
+  },
+  {
+   "t0": 11.3,
+   "t1": 15.8,
+   "text": "All three can be right"
+  },
+  {
+   "t0": 17.3,
+   "t1": 20.0,
+   "text": "All three can be a lie 🤔"
+  },
+  {
+   "t0": 20.0,
+   "t1": 24.5,
+   "text": "Why do you think like that?"
+  },
+  {
+   "t0": 26.4,
+   "t1": 29.0,
+   "text": "Just saying, a possibility"
+  },
+  {
+   "t0": 29.0,
+   "t1": 33.5,
+   "text": "No no, only one is a lie!"
+  },
+  {
+   "t0": 34.7,
+   "t1": 39.2,
+   "text": "Everyone skips nursery, so that's a truth"
+  },
+  {
+   "t0": 40.0,
+   "t1": 44.5,
+   "text": "Third one is a lie. Swimmer? I don't think so"
+  },
+  {
+   "t0": 47.2,
+   "t1": 49.1,
+   "text": "A developer can't be a swimmer 😂"
+  },
+  {
+   "t0": 49.1,
+   "t1": 50.9,
+   "text": "No no, there can be!"
+  },
+  {
+   "t0": 50.9,
+   "t1": 53.0,
+   "text": "Apart from work, there is a lot of life 🌊"
+  }
+ ],
+ "punches": [
+  {
+   "t": 47.2
+  }
+ ],
+ "stickers": [
+  {
+   "t": 18.0,
+   "emoji": "🤔",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 47.5,
+   "emoji": "😂",
+   "x": 830,
+   "y": 1100
+  },
+  {
+   "t": 51.5,
+   "emoji": "🏊",
+   "x": 60,
+   "y": 1090
+  }
+ ],
+ "music": "Run_Amok",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0
+}

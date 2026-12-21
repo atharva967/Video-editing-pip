@@ -1,0 +1,92 @@
+{
+ "id": "r23-mumbai-non-veg",
+ "fps": 30,
+ "dur": 42.0,
+ "hook": "Client visit to Mumbai: the non-veg hunt 🍗",
+ "hookHi": "non-veg hunt",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 1.2,
+   "t1": 4.5,
+   "text": "Rifa, we went on a client visit to Mumbai…"
+  },
+  {
+   "t0": 4.5,
+   "t1": 8.2,
+   "text": "Day 1: we were all eating vegetarian 🥗"
+  },
+  {
+   "t0": 8.2,
+   "t1": 11.5,
+   "text": "Day 2: also vegetarian…"
+  },
+  {
+   "t0": 11.5,
+   "t1": 16.0,
+   "text": "\"Manjot, please find me a non-veg restaurant!\" 😭"
+  },
+  {
+   "t0": 17.6,
+   "t1": 20.5,
+   "text": "We walked almost 1 km 🚶"
+  },
+  {
+   "t0": 20.5,
+   "t1": 25.0,
+   "text": "…and FINALLY found a non-veg restaurant 🍗"
+  },
+  {
+   "t0": 25.0,
+   "t1": 29.5,
+   "text": "All for Shruti: \"I can't live without non-veg\""
+  },
+  {
+   "t0": 32.6,
+   "t1": 35.0,
+   "text": "Same! I'm just like you"
+  },
+  {
+   "t0": 35.0,
+   "t1": 38.4,
+   "text": "Not even a single meal without it 😂"
+  },
+  {
+   "t0": 38.4,
+   "t1": 42.0,
+   "text": "Rifa can't skip it either!"
+  }
+ ],
+ "punches": [
+  {
+   "t": 11.5
+  },
+  {
+   "t": 20.5
+  }
+ ],
+ "stickers": [
+  {
+   "t": 12.0,
+   "emoji": "😭",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 21.0,
+   "emoji": "🍗",
+   "x": 830,
+   "y": 1100
+  },
+  {
+   "t": 35.5,
+   "emoji": "😂",
+   "x": 60,
+   "y": 1090
+  }
+ ],
+ "music": "Life_of_Riley",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0
+}

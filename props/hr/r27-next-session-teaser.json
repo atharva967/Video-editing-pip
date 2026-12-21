@@ -1,0 +1,87 @@
+{
+ "id": "r27-next-session-teaser",
+ "fps": 30,
+ "dur": 38.0,
+ "hook": "Next Fun Friday: singing AND dancing 🎤💃",
+ "hookHi": "singing AND dancing",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 0.0,
+   "t1": 4.5,
+   "text": "I am a singer, so the second is correct 🎤"
+  },
+  {
+   "t0": 5.1,
+   "t1": 7.5,
+   "text": "So now sing for us!"
+  },
+  {
+   "t0": 7.5,
+   "t1": 10.4,
+   "text": "At the end we will listen to his songs"
+  },
+  {
+   "t0": 10.4,
+   "t1": 14.9,
+   "text": "Yes, a singing session! 🎶"
+  },
+  {
+   "t0": 15.1,
+   "t1": 19.0,
+   "text": "And what about dancers? You will have to dance 💃"
+  },
+  {
+   "t0": 19.0,
+   "t1": 22.7,
+   "text": "Yeah, sure. I am ready!"
+  },
+  {
+   "t0": 22.7,
+   "t1": 26.0,
+   "text": "Sayma, you are a Kathak dancer"
+  },
+  {
+   "t0": 26.0,
+   "t1": 30.5,
+   "text": "…and I am a Bangla dancer 😄"
+  },
+  {
+   "t0": 32.7,
+   "t1": 37.2,
+   "text": "Sayma and I will do Kathak, and Manjot will run in between 😂"
+  }
+ ],
+ "punches": [
+  {
+   "t": 15.1
+  },
+  {
+   "t": 32.7
+  }
+ ],
+ "stickers": [
+  {
+   "t": 10.6,
+   "emoji": "🎶",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 15.5,
+   "emoji": "💃",
+   "x": 830,
+   "y": 1100
+  },
+  {
+   "t": 33.5,
+   "emoji": "😂",
+   "x": 60,
+   "y": 1090
+  }
+ ],
+ "music": "Hep_Cats",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0
+}
