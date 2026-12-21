@@ -1,0 +1,87 @@
+{
+ "id": "r08-tech-without-tech",
+ "fps": 30,
+ "dur": 60.0,
+ "hook": "\"I joined a tech company without knowing tech\" 💻",
+ "hookHi": "without knowing tech",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 0.5,
+   "t1": 5.0,
+   "text": "1️⃣ I joined a tech company without knowing basic tech terms"
+  },
+  {
+   "t0": 8.5,
+   "t1": 13.0,
+   "text": "2️⃣ I've taken a trip without telling anyone"
+  },
+  {
+   "t0": 18.5,
+   "t1": 23.0,
+   "text": "3️⃣ I've pretended to be busy just to avoid someone"
+  },
+  {
+   "t0": 25.5,
+   "t1": 30.0,
+   "text": "I think the second is a lie"
+  },
+  {
+   "t0": 33.5,
+   "t1": 38.0,
+   "text": "He said he has never done it! 🤣"
+  },
+  {
+   "t0": 40.5,
+   "t1": 45.0,
+   "text": "Atharva, Atharva, Atharva!"
+  },
+  {
+   "t0": 48.0,
+   "t1": 52.0,
+   "text": "Atharva is a live example of learning to listen…"
+  },
+  {
+   "t0": 52.0,
+   "t1": 56.5,
+   "text": "…after coming to TechnoTribes 😌"
+  },
+  {
+   "t0": 57.5,
+   "t1": 60.0,
+   "text": "Absolutely, absolutely!"
+  }
+ ],
+ "punches": [
+  {
+   "t": 33.5
+  },
+  {
+   "t": 48.0
+  }
+ ],
+ "stickers": [
+  {
+   "t": 34.5,
+   "emoji": "🤣",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 41.5,
+   "emoji": "📢",
+   "x": 830,
+   "y": 1100
+  },
+  {
+   "t": 53.0,
+   "emoji": "🎧",
+   "x": 60,
+   "y": 1090
+  }
+ ],
+ "music": "Sneaky_Snitch",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0
+}

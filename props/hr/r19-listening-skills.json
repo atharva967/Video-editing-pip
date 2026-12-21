@@ -1,0 +1,92 @@
+{
+ "id": "r19-listening-skills",
+ "fps": 30,
+ "dur": 31.0,
+ "hook": "TechnoTribes' most important skill: LISTENING 🎧",
+ "hookHi": "LISTENING",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 0.5,
+   "t1": 4.5,
+   "text": "Atharva is a live example of learning to listen…"
+  },
+  {
+   "t0": 4.5,
+   "t1": 9.0,
+   "text": "…after coming to TechnoTribes 😌"
+  },
+  {
+   "t0": 10.0,
+   "t1": 12.5,
+   "text": "Absolutely, absolutely!"
+  },
+  {
+   "t0": 12.5,
+   "t1": 14.5,
+   "text": "⏳ Later that evening…"
+  },
+  {
+   "t0": 14.5,
+   "t1": 19.0,
+   "text": "Manjot, your listening skills 👀"
+  },
+  {
+   "t0": 20.5,
+   "t1": 21.5,
+   "text": "I am also improving 😅"
+  },
+  {
+   "t0": 21.5,
+   "t1": 22.5,
+   "text": "⏳ And again…"
+  },
+  {
+   "t0": 22.5,
+   "t1": 25.5,
+   "text": "You said 23 or 33?"
+  },
+  {
+   "t0": 25.5,
+   "t1": 29.4,
+   "text": "LISTENING SKILLS 🎧"
+  },
+  {
+   "t0": 29.4,
+   "t1": 31.0,
+   "text": "I am also working on it, I'm also learning"
+  }
+ ],
+ "punches": [
+  {
+   "t": 14.5
+  },
+  {
+   "t": 25.5
+  }
+ ],
+ "stickers": [
+  {
+   "t": 5.5,
+   "emoji": "🎧",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 15.5,
+   "emoji": "👀",
+   "x": 830,
+   "y": 1100
+  },
+  {
+   "t": 25.7,
+   "emoji": "🎧",
+   "x": 60,
+   "y": 1090
+  }
+ ],
+ "music": "Sneaky_Snitch",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0
+}

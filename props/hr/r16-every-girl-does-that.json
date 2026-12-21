@@ -1,0 +1,82 @@
+{
+ "id": "r16-every-girl-does-that",
+ "fps": 30,
+ "dur": 46.0,
+ "hook": "\"I've lied about liking someone's gift\" 🎁",
+ "hookHi": "gift",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 0.0,
+   "t1": 4.5,
+   "text": "1️⃣ I've never had a cavity"
+  },
+  {
+   "t0": 5.0,
+   "t1": 9.5,
+   "text": "2️⃣ I've gone a week without my phone"
+  },
+  {
+   "t0": 10.0,
+   "t1": 14.5,
+   "text": "3️⃣ I've lied about liking someone's gift 🎁"
+  },
+  {
+   "t0": 25.0,
+   "t1": 29.5,
+   "text": "That's a truth, I think everybody does it"
+  },
+  {
+   "t0": 30.0,
+   "t1": 33.9,
+   "text": "Every girl does that! 😂"
+  },
+  {
+   "t0": 33.9,
+   "t1": 38.4,
+   "text": "Manjot, you should not go out and say that 😭"
+  },
+  {
+   "t0": 40.4,
+   "t1": 44.6,
+   "text": "A gift is a very small thing"
+  },
+  {
+   "t0": 44.6,
+   "t1": 46.0,
+   "text": "Boys say gifts… the rest all lie 💀"
+  }
+ ],
+ "punches": [
+  {
+   "t": 30.0
+  },
+  {
+   "t": 44.6
+  }
+ ],
+ "stickers": [
+  {
+   "t": 11.0,
+   "emoji": "🎁",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 30.5,
+   "emoji": "😂",
+   "x": 830,
+   "y": 1100
+  },
+  {
+   "t": 45.0,
+   "emoji": "💀",
+   "x": 60,
+   "y": 1090
+  }
+ ],
+ "music": "Fluffing_a_Duck",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0
+}

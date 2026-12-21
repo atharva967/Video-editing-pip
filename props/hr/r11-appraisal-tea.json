@@ -1,0 +1,82 @@
+{
+ "id": "r11-appraisal-tea",
+ "fps": 30,
+ "dur": 42.0,
+ "hook": "HR spilling tea about your appraisal ☕",
+ "hookHi": "spilling tea",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 0.6,
+   "t1": 5.1,
+   "text": "Manjot, your story is just like your appraisal one…"
+  },
+  {
+   "t0": 9.0,
+   "t1": 13.5,
+   "text": "Rifa is spilling some tea ☕"
+  },
+  {
+   "t0": 13.5,
+   "t1": 17.0,
+   "text": "She was my HR and she told me…"
+  },
+  {
+   "t0": 17.0,
+   "t1": 21.5,
+   "text": "\"You joined after 30th September, not eligible for appraisal\""
+  },
+  {
+   "t0": 22.4,
+   "t1": 26.9,
+   "text": "If you'd joined on 30th September, you'd be in the cycle"
+  },
+  {
+   "t0": 30.0,
+   "t1": 34.5,
+   "text": "So he missed the appraisal… by 3 days 😭"
+  },
+  {
+   "t0": 36.7,
+   "t1": 39.0,
+   "text": "It wasn't my fault. It was Rifa's fault!"
+  },
+  {
+   "t0": 39.0,
+   "t1": 42.0,
+   "text": "She should've made me join 3 days before 😤"
+  }
+ ],
+ "punches": [
+  {
+   "t": 9.0
+  },
+  {
+   "t": 36.7
+  }
+ ],
+ "stickers": [
+  {
+   "t": 10.0,
+   "emoji": "☕",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 31.0,
+   "emoji": "😭",
+   "x": 830,
+   "y": 1100
+  },
+  {
+   "t": 37.0,
+   "emoji": "😤",
+   "x": 60,
+   "y": 1090
+  }
+ ],
+ "music": "Life_of_Riley",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0
+}

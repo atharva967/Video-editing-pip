@@ -1,0 +1,118 @@
+{
+ "id": "r18-im-23",
+ "fps": 30,
+ "dur": 56.5,
+ "hook": "Manjot: \"I'm 23 years old\"  The team: 🤨",
+ "hookHi": "23 years old",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 0.5,
+   "t1": 3.0,
+   "text": "1️⃣ I am 23 years old"
+  },
+  {
+   "t0": 3.0,
+   "t1": 7.5,
+   "text": "2️⃣ I easily wake up at 4 a.m. every day"
+  },
+  {
+   "t0": 7.7,
+   "t1": 12.2,
+   "text": "3️⃣ Once, I forgot my wallet in a restaurant"
+  },
+  {
+   "t0": 14.5,
+   "t1": 17.2,
+   "text": "Bro, he wakes up at 4 a.m.?! ⏰"
+  },
+  {
+   "t0": 17.2,
+   "t1": 21.7,
+   "text": "How would we know your age, Manjot?"
+  },
+  {
+   "t0": 22.0,
+   "t1": 26.5,
+   "text": "That's what we have to guess, no?"
+  },
+  {
+   "t0": 28.6,
+   "t1": 32.7,
+   "text": "23. He said 23."
+  },
+  {
+   "t0": 32.7,
+   "t1": 36.0,
+   "text": "You said 23 or 33? 🤔"
+  },
+  {
+   "t0": 36.0,
+   "t1": 39.9,
+   "text": "LISTENING SKILLS 🎧"
+  },
+  {
+   "t0": 39.9,
+   "t1": 41.2,
+   "text": "I am also working on it, I'm also learning"
+  },
+  {
+   "t0": 41.2,
+   "t1": 44.5,
+   "text": "The third one is the lie"
+  },
+  {
+   "t0": 44.5,
+   "t1": 48.6,
+   "text": "I never forgot my wallet"
+  },
+  {
+   "t0": 48.6,
+   "t1": 53.1,
+   "text": "And I AM 23 years old 😤"
+  },
+  {
+   "t0": 55.4,
+   "t1": 56.5,
+   "text": "Okay, we agree to it 😂"
+  }
+ ],
+ "punches": [
+  {
+   "t": 32.7
+  },
+  {
+   "t": 55.4
+  }
+ ],
+ "stickers": [
+  {
+   "t": 15.0,
+   "emoji": "⏰",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 33.0,
+   "emoji": "🤔",
+   "x": 830,
+   "y": 1100
+  },
+  {
+   "t": 36.2,
+   "emoji": "🎧",
+   "x": 60,
+   "y": 1090
+  },
+  {
+   "t": 55.5,
+   "emoji": "😂",
+   "x": 840,
+   "y": 500
+  }
+ ],
+ "music": "Scheming_Weasel_faster",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0
+}

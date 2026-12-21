@@ -1,0 +1,107 @@
+{
+ "id": "r10-5km-gta6",
+ "fps": 30,
+ "dur": 57.0,
+ "hook": "When the dev says he ran 5 km in 25 minutes 🏃",
+ "hookHi": "5 km in 25 minutes",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 2.0,
+   "t1": 6.0,
+   "text": "5 km in 25 minutes?! How?"
+  },
+  {
+   "t0": 6.0,
+   "t1": 9.9,
+   "text": "Were you on a scooty? 🛵"
+  },
+  {
+   "t0": 9.9,
+   "t1": 12.6,
+   "text": "Bike, scooty, car, whatever?"
+  },
+  {
+   "t0": 12.6,
+   "t1": 15.0,
+   "text": "No no, running, running, running! 🏃"
+  },
+  {
+   "t0": 15.0,
+   "t1": 17.6,
+   "text": "We're not talking about GTA 6, Vedant 🎮"
+  },
+  {
+   "t0": 17.6,
+   "t1": 22.1,
+   "text": "It's real life running!"
+  },
+  {
+   "t0": 22.3,
+   "t1": 26.6,
+   "text": "Any story behind it?"
+  },
+  {
+   "t0": 26.6,
+   "t1": 31.1,
+   "text": "So many people started running, so I started too"
+  },
+  {
+   "t0": 34.2,
+   "t1": 38.7,
+   "text": "I challenged myself to run faster"
+  },
+  {
+   "t0": 38.8,
+   "t1": 43.3,
+   "text": "One day I ran ~5.4 km in 24 min 28 sec"
+  },
+  {
+   "t0": 49.4,
+   "t1": 50.2,
+   "text": "Great!"
+  },
+  {
+   "t0": 50.2,
+   "t1": 54.7,
+   "text": "We will test that this weekend, Vedant 😂"
+  },
+  {
+   "t0": 54.7,
+   "t1": 57.0,
+   "text": "Record that journey and post it!"
+  }
+ ],
+ "punches": [
+  {
+   "t": 15.0
+  },
+  {
+   "t": 50.2
+  }
+ ],
+ "stickers": [
+  {
+   "t": 6.5,
+   "emoji": "🛵",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 15.5,
+   "emoji": "🎮",
+   "x": 830,
+   "y": 1100
+  },
+  {
+   "t": 50.5,
+   "emoji": "😂",
+   "x": 60,
+   "y": 1090
+  }
+ ],
+ "music": "Run_Amok",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0
+}

@@ -1,0 +1,82 @@
+{
+ "id": "r07-room-to-washroom",
+ "fps": 30,
+ "dur": 37.0,
+ "hook": "Exercise = walking from the room to the washroom 🚶",
+ "hookHi": "washroom",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 0.0,
+   "t1": 2.0,
+   "text": "Sometimes you do jumping"
+  },
+  {
+   "t0": 2.0,
+   "t1": 5.0,
+   "text": "Exercise can be a walk also…"
+  },
+  {
+   "t0": 5.0,
+   "t1": 9.5,
+   "text": "…from the room to the washroom 🚶"
+  },
+  {
+   "t0": 10.0,
+   "t1": 14.5,
+   "text": "Seeing Shruti's reaction, I think it's the first one"
+  },
+  {
+   "t0": 17.0,
+   "t1": 21.0,
+   "text": "Shruti laughed a lot at the first one 😂"
+  },
+  {
+   "t0": 21.0,
+   "t1": 25.5,
+   "text": "I gave Shruti a lot of tips on what diet to follow"
+  },
+  {
+   "t0": 28.0,
+   "t1": 32.5,
+   "text": "So maybe after my suggestions you started?"
+  },
+  {
+   "t0": 34.0,
+   "t1": 37.0,
+   "text": "No, I can't control myself 😂"
+  }
+ ],
+ "punches": [
+  {
+   "t": 5.0
+  },
+  {
+   "t": 34.0
+  }
+ ],
+ "stickers": [
+  {
+   "t": 6.0,
+   "emoji": "🚶",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 18.0,
+   "emoji": "😂",
+   "x": 830,
+   "y": 1100
+  },
+  {
+   "t": 35.0,
+   "emoji": "🍕",
+   "x": 60,
+   "y": 1090
+  }
+ ],
+ "music": "Funkorama",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0
+}
