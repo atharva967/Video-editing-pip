@@ -118,12 +118,12 @@ const Behind: React.FC<{ id: string }> = ({ id }) => {
   const s = useS();
   if (id === "A") return (<>
     <Huge t="PROTOTYPE" a={0.32} out={1.98} y={330} h={420} />
-    <Huge t="ONE" a={3.12} y={175} h={250} x={300} w={480} fill={ICE} /><Huge t="EVENING" a={3.4} y={440} h={420} />
+    <Huge t="ONE" a={3.12} y={235} h={225} x={270} w={420} fill={ICE} /><Huge t="EVENING" a={3.4} y={480} h={390} />
   </>);
-  if (id === "B1") return <Huge t="PITCHING" a={5.44} y={215} h={440} />;
-  if (id === "B2") return (<><Huge t="PITCHING" a={4} y={215} h={440} out={6.5} />
-    {[["v2.pptx", 6.86, 190, 420, -16], ["FINAL.pptx", 7.1, 890, 380, 13], ["v9.pptx", 7.32, 540, 330, -4], ["v31.pptx", 7.5, 160, 800, -9], ["last_one.pptx", 7.66, 930, 790, 10]].map(([n, a, x, y, r]) => <Deck key={n as string} name={n as string} a={a as number} x={x as number} y={y as number} rot={r as number} w={400} />)}</>);
-  if (id === "C") return <Huge t="IDEA" a={15.64} y={150} h={560} w={900} />;
+  if (id === "B1") return <Huge t="PITCHING" a={5.44} y={250} h={410} />;
+  if (id === "B2") return (<><Huge t="PITCHING" a={4} y={250} h={410} out={6.5} />
+    {[["v2.pptx", 6.86, 235, 460, -13], ["FINAL.pptx", 7.1, 850, 420, 11], ["v9.pptx", 7.32, 540, 350, -4], ["v31.pptx", 7.5, 195, 800, -9], ["last_one.pptx", 7.66, 890, 790, 10]].map(([n, a, x, y, r]) => <Deck key={n as string} name={n as string} a={a as number} x={x as number} y={y as number} rot={r as number} w={400} />)}</>);
+  if (id === "C") return <Huge t="IDEA" a={15.64} y={225} h={500} w={860} />;
   if (id === "D") return (<>
     <div style={{ position: "absolute", left: 640, top: interpolate(s, [17.6, 20.6], [330, 215], cl), width: 270, height: 270, borderRadius: 200, background: "radial-gradient(circle at 38% 35%,#fff,#DCE9FF 45%,#9DBEFF)", boxShadow: "0 0 140px 40px rgba(139,184,255,.5)", opacity: p(s, 18.0, 0.35) * (1 - p(s, 20.95, 0.3)) }} />
     <Huge t="NIGHT" a={18.06} out={19.2} y={420} h={430} w={960} fill={ICE} />
@@ -140,15 +140,15 @@ const Front: React.FC<{ id: string }> = ({ id }) => {
     <Small ws={[["this", 0]]} x={70} y={225} size={104} out={1.98} />
     <Small ws={[["won", 0.84], ["us a", 1.08]]} x={70} y={1500} size={104} out={1.98} />
     <Huge t="CLIENT" a={1.3} out={1.98} y={1610} h={300} w={940} />
-    <Curve id="ca" d={headArc(690, 860, 350)} ws={[["and", 2.3], ["it", 2.62], ["took", 2.78], ["me", 2.98]]} size={74} />
+    <Curve id="ca" d={headArc(690, 860, 350)} ws={[["and", 2.3], ["it", 2.62], ["took", 2.78], ["me", 2.98]]} size={74} out={3.34} />
     <Small ws={[["to", 3.62], ["build.", 3.84]]} x={540} y={1560} size={170} align="center" hi="build." />
   </>);
   if (id === "B1") return <Small ws={[["here’s", 4.62], ["the thing", 4.94], ["about", 5.22]]} x={60} y={700} size={86} stacked />;
-  if (id === "B2") return (<><Deck name="Pitch_Deck.pptx" a={6.4} x={545} y={1600} rot={-3} w={740} />
-    <Curve id="cb" d="M 20 1450 C 300 1290 720 1250 1070 1130" ws={[["every", 6.56], ["agency", 6.86], ["sends", 7.32], ["a", 7.6], ["DECK", 7.72]]} size={104} hi={["DECK"]} slide={-8} /></>);
-  if (id === "C") return (<><App /><Curve id="cc" d={headArc(510, 830, 372)} ws={[["what", 13.88], ["they", 14.08], ["haven’t", 14.24], ["seen", 14.62]]} size={78} hi={["haven’t"]} />
-    <Small ws={[["is their", 14.92], ["own", 15.42]]} x={40} y={1180} size={92} stacked hi="own" />
-    <Small ws={[["already", 16.3]]} x={1040} y={1130} size={84} align="right" /><Small ws={[["working.", 16.72]]} x={1040} y={1215} size={132} align="right" hi="working." /></>);
+  if (id === "B2") return (<><Deck name="Pitch_Deck.pptx" a={6.4} x={545} y={1655} rot={-3} w={740} />
+    <Curve id="cb" d="M 30 1440 C 330 1425 700 1390 1060 1290" ws={[["every", 6.56], ["agency", 6.86], ["sends", 7.32], ["a", 7.6], ["DECK", 7.72]]} size={86} hi={["DECK"]} /></>);
+  if (id === "C") return (<><App /><Curve id="cc" d={headArc(510, 830, 372)} ws={[["what", 13.88], ["they", 14.08], ["haven’t", 14.24], ["seen", 14.62]]} size={78} hi={["haven’t"]} out={15.6} />
+    <Small ws={[["is their", 14.92], ["own", 15.42]]} x={64} y={1180} size={88} stacked hi="own" out={16.25} />
+    <Small ws={[["already", 16.3]]} x={1010} y={1140} size={84} align="right" /><Small ws={[["working.", 16.72]]} x={1010} y={1222} size={126} align="right" hi="working." /></>);
   if (id === "D") return (<>
     <Small ws={[["so", 17.72], ["the", 17.96]]} x={60} y={330} size={96} out={19.2} />
     <Curve id="cd" d="M 10 1640 C 330 1760 760 1720 1075 1500" ws={[["before", 18.26], ["the", 18.48], ["pitch,", 18.66]]} size={150} hi={["pitch,"]} out={19.2} slide={10} />
@@ -165,12 +165,12 @@ const Front: React.FC<{ id: string }> = ({ id }) => {
 };
 /* camera: [src time, focal x, focal y, zoom]; focal point stays at the same place in frame while zooming */
 const CAM: Record<string, [number, number, number, number][]> = {
-  A: [[0, 640, 1500, 1.32], [0.45, 600, 1200, 1.06], [1.25, 600, 900, 1.02], [1.95, 540, 700, 1.05], [2.12, 680, 950, 1.3], [3.0, 680, 950, 1.24], [3.35, 600, 1000, 1.0], [4.3, 600, 1100, 1.05]],
-  B1: [[4.53, 480, 950, 1.28], [5.3, 480, 950, 1.22], [5.6, 540, 1000, 1.0], [5.95, 540, 1000, 1.02]], B2: [[6.43, 540, 1500, 1.22], [7.2, 540, 1400, 1.12], [7.6, 540, 1000, 1.0], [8.2, 540, 1000, 1.03]],
-  C: [[13.83, 510, 950, 1.26], [15.35, 510, 950, 1.18], [15.7, 540, 1000, 1.0], [16.4, 540, 1100, 1.02], [16.75, 640, 1600, 1.15], [17.2, 640, 1600, 1.18]],
+  A: [[0, 640, 1500, 1.32], [0.45, 600, 1200, 1.06], [1.25, 600, 900, 1.02], [1.95, 540, 700, 1.05], [2.12, 680, 950, 1.3], [3.0, 680, 950, 1.24], [3.35, 600, 1000, 1.0], [4.3, 540, 700, 1.02]],
+  B1: [[4.53, 480, 950, 1.28], [5.3, 480, 950, 1.22], [5.6, 540, 1000, 1.0], [5.95, 540, 600, 1.02]], B2: [[6.43, 540, 1500, 1.1], [7.0, 540, 1400, 1.0], [7.6, 540, 1000, 1.0], [8.2, 540, 700, 1.02]],
+  C: [[13.83, 510, 950, 1.24], [14.6, 510, 950, 1.16], [14.95, 540, 1000, 1.0], [16.4, 540, 600, 1.01], [16.75, 540, 900, 1.03], [17.2, 540, 900, 1.05]],
   D: [[17.6, 480, 900, 1.12], [18.3, 540, 1000, 1.0], [19.2, 540, 1200, 1.04], [19.45, 480, 1600, 1.16], [20.9, 480, 1600, 1.1], [21.25, 540, 1000, 1.0], [21.83, 540, 1000, 1.05]],
   E1: [[51.8, 450, 950, 1.14], [52.3, 540, 900, 1.0], [53.7, 540, 900, 1.05], [53.95, 500, 1600, 1.16], [54.55, 540, 1700, 1.06], [55, 540, 1600, 1.08]], E2: [[55.53, 480, 1100, 1.3], [56.5, 480, 1100, 1.24], [56.72, 540, 900, 1.0], [57.1, 540, 900, 1.06]],
-  F: [[57.6, 560, 1000, 1.06], [58.0, 540, 1500, 1.0], [58.9, 540, 1650, 1.06], [59.4, 570, 950, 1.2], [60.4, 570, 950, 1.16], [60.7, 540, 1100, 1.0], [61.63, 540, 1100, 1.04]],
+  F: [[57.6, 540, 700, 1.04], [58.0, 540, 1500, 1.0], [58.9, 540, 1650, 1.06], [59.4, 570, 950, 1.2], [60.4, 570, 950, 1.16], [60.7, 540, 1100, 1.0], [61.63, 540, 1100, 1.04]],
 };
 const cam = (id: string, s: number) => { const k = CAM[id], T = k.map((q) => q[0]), v = (i: number) => interpolate(s, T, k.map((q) => q[i]), { ...cl, easing: Easing.inOut(Easing.cubic) }); return [v(1), v(2), v(3)]; };
 

@@ -7,6 +7,7 @@ import sys, os, json, cv2, numpy as np
 import onnxruntime as ort
 from huggingface_hub import hf_hub_download
 TOP, SRC_H, W = 480, 1560, 1080
+FIT = os.environ.get('FIT')   # fg dir of a previous cutout: refines the turban join
 # donor frame, first/last frame used, chip rect (x0,y0,x1,y1), sticker rects [(from_sec,x0,y0,x1,y1)]
 SEGS = {
  "A": dict(d=0,    r=(0, 131),     chip=(165, 95, 915, 358), st=[(2.0, 110, 1020, 980, 1140)]),
@@ -37,21 +38,35 @@ def main(video, out, seg):
     top = cv2.GaussianBlur(cv2.copyMakeBorder(plate[:TOP + 60].astype("u1"), TOP, 0, 0, 0, cv2.BORDER_REFLECT_101), (0, 0), 14)
     ramp = np.linspace(.55, 1, TOP)[:, None, None]
     g = lambda im: cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (0, 0), 2)
-    warp = np.eye(2, 3, dtype="f4"); dg = g(donor); info = []; cap.set(cv2.CAP_PROP_POS_FRAMES, S["d"])
+    warp = np.eye(2, 3, dtype="f4"); dg = g(donor); info = []; hist = []; cap.set(cv2.CAP_PROP_POS_FRAMES, S["d"])
     for n in range(S["d"], b):
         ok, f = cap.read(); f = prep(f)
         if S["chip"]:
-            x0, y0, x1, y1 = S["chip"]; ty0, ty1 = y1 + 4, y1 + 175
+            x0, y0, x1, y1 = S["chip"]; ty0, ty1 = y1 + 4, y1 + 230
             cols = np.where(dm[ty0:ty1].mean(0) > .9)[0]; cx0, cx1 = cols[0], cols[-1]
             T = np.array([[1, 0, cx0], [0, 1, ty0]], "f4"); w = warp.copy()       # template coords -> frame coords
             w[:, 2] = warp @ np.array([cx0, ty0, 1], "f4")
             mask = np.ones(f.shape[:2], "u1"); mask[y0:y1, x0:x1] = 0
             try:
-                cc, w = cv2.findTransformECC(dg[ty0:ty1, cx0:cx1], g(f), w, cv2.MOTION_EUCLIDEAN, (3, 40, 1e-4), mask, 5)
+                cc, w = cv2.findTransformECC(dg[ty0:ty1, cx0:cx1], g(f), w, cv2.MOTION_AFFINE, (3, 50, 1e-4), mask, 5)
                 warp = w.copy(); warp[:, 2] = w[:, 2] - w[:, :2] @ np.array([cx0, ty0], "f4"); info.append(cc)
             except cv2.error: info.append(-1)
             wd = cv2.warpAffine(donor, warp, (W, SRC_H), borderMode=cv2.BORDER_REPLICATE).astype("f4")
             wm = cv2.warpAffine(dm, warp, (W, SRC_H))[..., None]
+            if FIT and n >= a:      # pull the restored crown out to the real silhouette just below the chip
+                al = cv2.imread(f"{FIT}/{seg}/{n - a:04d}.webp", cv2.IMREAD_UNCHANGED)[TOP + y1 + 6:TOP + y1 + 14, :, 3].mean(0) > 127
+                wr = wm[y1 + 6:y1 + 14, :, 0].mean(0) > .5; c0 = int(np.where(wr)[0].mean())
+                def ends(v):
+                    l = r_ = c0
+                    while l > 0 and v[l - 1]: l -= 1
+                    while r_ < W - 1 and v[r_ + 1]: r_ += 1
+                    return l, r_
+                (eL, eR), (dL, dR) = ends(al), ends(wr); sh = np.clip([eL - dL, eR - dR], -45, 45).astype("f4"); hist.append(sh); sh = np.median(hist[-7:], 0)
+                ytop = np.where(wm[..., 0].max(1) > .5)[0][0]; gy, gx = np.mgrid[0:SRC_H, 0:W].astype("f4")
+                t = np.clip((gy - ytop) / max(1, y1 - ytop), 0, 1) ** .8; u = np.clip((gx - eL) / (eR - eL), 0, 1)
+                mx = (gx - t * (sh[0] * (1 - u) + sh[1] * u)).astype("f4")
+                wd = cv2.remap(wd, mx, gy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); wm = cv2.remap(wm[..., 0], mx, gy, cv2.INTER_LINEAR)[..., None]
+                os.makedirs(f"{out}/{seg}_a", exist_ok=True); cv2.imwrite(f"{out}/{seg}_a/{n - a:04d}.png", (wm[:y1 + 20, :, 0] * 255).astype("u1"))
             fill = wd * wm + plate * (1 - wm)
             r = np.zeros(f.shape[:2], "f4"); r[y0:y1, x0:x1] = 1; r = cv2.GaussianBlur(r, (0, 0), 5)[..., None]
             if n > S["d"]: f = (fill * r + f * (1 - r)).astype("u1")
