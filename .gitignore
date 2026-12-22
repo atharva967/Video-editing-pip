@@ -21,3 +21,5 @@ public/seatview/rec.mp4
 # HR call footage is private and the music is re-downloadable (hr/get_music.sh)
 public/hr/clips/
 public/hr/music/
+# cut-out frames of Manjot (large, private)
+public/kinetic/

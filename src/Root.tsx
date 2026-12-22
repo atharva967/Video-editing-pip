@@ -12,6 +12,7 @@ import { TravelReel, type TravelProps } from "./travel/TravelReel";
 import { LeadEngineDemo, leadEngineFrames, type LeadEngineProps } from "./leadengine/LeadEngineDemo";
 import { ScreenDemo, totalFrames as screenDemoFrames, type ScreenDemoProps } from "./screendemo/ScreenDemo";
 import { PellucidExplainer, pellucidFrames, type PellucidProps } from "./pellucid/PellucidExplainer";
+import { KineticReel, KINETIC_FRAMES } from "./kinetic/KineticReel";
 import { HrReel, hrReelFrames, type HrReelProps } from "./hr/HrReel";
 
 // Defaults only matter in Studio before a props file is picked; renders always pass --props.
@@ -34,6 +35,7 @@ export const RemotionRoot: React.FC = () => (
     defaultProps={SCREENDEMO_DEFAULTS}
     calculateMetadata={({ props }) => ({ durationInFrames: screenDemoFrames(props), fps: props.fps })}
   />
+  <Composition id="KineticReel" component={KineticReel} durationInFrames={KINETIC_FRAMES} fps={30} width={1080} height={1920} />
   <Composition
     id="HrReel"
     component={HrReel}
