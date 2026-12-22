@@ -99,7 +99,7 @@ const App: React.FC = () => { // covers the old "100 decks / their idea" panel (
 };
 const Tile: React.FC<{ t: string; a: number; x: number; from: number }> = ({ t, a, x, from }) => {
   const s = useS(); if (s < from) return null; const k = pop(s, from, 13), on = p(s, a, 0.2);
-  return <div style={{ position: "absolute", left: x, top: 250, width: 490, height: 400, borderRadius: 44, transform: `scale(${0.8 + 0.2 * k}) translateY(${(1 - k) * 80}px)`, opacity: Math.min(1, k), background: `linear-gradient(160deg, rgba(91,154,255,${0.25 + 0.7 * on}), rgba(23,70,214,${0.25 + 0.72 * on}))`, border: "2px solid rgba(220,233,255,.55)", boxShadow: `0 30px 70px rgba(3,8,28,.45), 0 0 ${80 * on}px rgba(59,126,255,.6)`, display: "flex", alignItems: "flex-start", justifyContent: "center", paddingTop: 80, boxSizing: "border-box", fontFamily: BIG, fontSize: 124, color: `rgba(255,255,255,${0.35 + 0.65 * on})` }}>{t}</div>;
+  return <div style={{ position: "absolute", left: x, top: 250, width: 490, height: 400, borderRadius: 44, transform: `scale(${0.8 + 0.2 * k}) translateY(${(1 - k) * 80}px)`, opacity: Math.min(1, k), background: `linear-gradient(160deg, rgba(91,154,255,${0.25 + 0.7 * on}), rgba(23,70,214,${0.25 + 0.72 * on}))`, border: "2px solid rgba(220,233,255,.55)", boxShadow: `0 30px 70px rgba(3,8,28,.45), 0 0 ${80 * on}px rgba(59,126,255,.6)`, display: "flex", alignItems: "flex-start", justifyContent: "center", paddingTop: 80, boxSizing: "border-box", fontFamily: BIG, fontSize: 106, color: `rgba(255,255,255,${0.35 + 0.65 * on})` }}>{t}</div>;
 };
 const CommentBar: React.FC = () => { // covers the old lime "COMMENT PROTOTYPE" pill (canvas y 1520-1735)
   const s = useS(), n = Math.max(0, Math.min(9, Math.floor((s - 58.04) / 0.055))), sent = pop(s, 58.72, 11), k = pop(s, 57.55, 14), dm = pop(s, 60.64, 12);
@@ -130,8 +130,8 @@ const Behind: React.FC<{ id: string }> = ({ id }) => {
     <Huge t="BUILDIFY" a={21.24} y={235} h={470} />
   </>);
   if (id === "E1") return (<><Tile t="CLIENTS" a={52.62} x={38} from={52.2} /><Tile t="INVESTORS" a={53.12} x={552} from={52.3} />{s > 52.45 && s < 53.9 && <Cursor x={interpolate(s, [52.5, 52.75, 53.0, 53.2], [560, 300, 300, 850], cl)} y={interpolate(s, [52.5, 52.75, 53.0, 53.2], [700, 520, 520, 500], cl)} />}</>);
-  if (id === "E2") return <Huge t="WORKS." a={56.62} y={185} h={520} />;
-  if (id === "F") return (<><Huge t="COMMENT" a={57.6} out={59.35} y={210} h={470} /><Huge t="PROMPT" a={60.6} y={210} h={470} /></>);
+  if (id === "E2") return <Huge t="WORKS." a={56.62} y={210} h={490} w={900} />;
+  if (id === "F") return (<><Huge t="COMMENT" a={57.6} out={59.35} y={235} h={440} w={800} /><Huge t="PROMPT" a={60.6} y={235} h={440} w={820} /></>);
   return null;
 };
 const Front: React.FC<{ id: string }> = ({ id }) => {
@@ -145,22 +145,22 @@ const Front: React.FC<{ id: string }> = ({ id }) => {
   </>);
   if (id === "B1") return <Small ws={[["here’s", 4.62], ["the thing", 4.94], ["about", 5.22]]} x={60} y={700} size={86} stacked />;
   if (id === "B2") return (<><Deck name="Pitch_Deck.pptx" a={6.4} x={545} y={1655} rot={-3} w={740} />
-    <Curve id="cb" d="M 30 1440 C 330 1425 700 1390 1060 1290" ws={[["every", 6.56], ["agency", 6.86], ["sends", 7.32], ["a", 7.6], ["DECK", 7.72]]} size={86} hi={["DECK"]} /></>);
+    <Curve id="cb" d="M -40 1448 C 330 1430 720 1390 1130 1270" ws={[["every", 6.56], ["agency", 6.86], ["sends", 7.32], ["a", 7.6], ["DECK", 7.72]]} size={80} hi={["DECK"]} /></>);
   if (id === "C") return (<><App /><Curve id="cc" d={headArc(510, 830, 372)} ws={[["what", 13.88], ["they", 14.08], ["haven’t", 14.24], ["seen", 14.62]]} size={78} hi={["haven’t"]} out={15.6} />
     <Small ws={[["is their", 14.92], ["own", 15.42]]} x={64} y={1180} size={88} stacked hi="own" out={16.25} />
     <Small ws={[["already", 16.3]]} x={1010} y={1140} size={84} align="right" /><Small ws={[["working.", 16.72]]} x={1010} y={1222} size={126} align="right" hi="working." /></>);
   if (id === "D") return (<>
     <Small ws={[["so", 17.72], ["the", 17.96]]} x={60} y={330} size={96} out={19.2} />
     <Curve id="cd" d="M 10 1640 C 330 1760 760 1720 1075 1500" ws={[["before", 18.26], ["the", 18.48], ["pitch,", 18.66]]} size={150} hi={["pitch,"]} out={19.2} slide={10} />
-    <Small ws={[["instead of", 19.4]]} x={70} y={1440} size={78} out={20.9} /><Small ws={[["polishing", 19.84], ["slides", 20.2]]} x={64} y={1530} size={150} out={20.9} />
+    <Small ws={[["instead of", 19.4]]} x={110} y={1440} size={78} out={20.9} /><Small ws={[["polishing", 19.84], ["slides", 20.2]]} x={104} y={1530} size={134} out={20.9} />
     <Swoosh d="M 50 1625 C 330 1570 700 1650 1030 1585" a={20.42} w={20} color="#FF4D5E" out={20.9} />
     <Small ws={[["I", 21.0], ["opened", 21.08]]} x={70} y={1420} size={120} />
     {s > 21.24 && <div style={{ position: "absolute", left: 540, top: 1690, transform: `translate(-50%,-50%) scale(${pop(s, 21.24, 10)})`, width: 560, height: 210, borderRadius: 60, background: "#fff", boxShadow: "0 30px 90px rgba(3,8,28,.6), 0 0 120px rgba(59,126,255,.6)", display: "flex", alignItems: "center", justifyContent: "center", gap: 26, fontFamily: GEI, fontWeight: 800, fontSize: 92, letterSpacing: "-.05em", color: "#121113" }}><Logo size={112} k={p(s, 21.3, 0.5)} />buildify</div>}
   </>);
-  if (id === "E1") return (<><Small ws={[["if you", 51.9], ["pitch to", 52.24]]} x={60} y={730} size={78} stacked out={53.8} /><Small ws={[["or", 52.94]]} x={540} y={400} size={96} align="center" out={53.8} />
-    <Small ws={[["stop", 53.9], ["sending", 54.22]]} x={70} y={1400} size={140} /><Huge t="DECKS" a={54.54} y={1545} h={370} w={960} fill={ICE} /><Swoosh d="M 60 1830 C 380 1660 720 1720 1020 1580" a={54.78} d2={0.18} w={34} color="#FF4D5E" /></>);
+  if (id === "E1") return (<><Small ws={[["if you", 51.9], ["pitch to", 52.24]]} x={60} y={730} size={78} stacked out={53.8} />
+    <Small ws={[["stop", 53.9], ["sending", 54.22]]} x={80} y={1385} size={140} /><Huge t="DECKS" a={54.54} y={1560} h={340} w={900} fill={ICE} /><Swoosh d="M 60 1830 C 380 1660 720 1720 1020 1580" a={54.78} d2={0.18} w={34} color="#FF4D5E" /></>);
   if (id === "E2") return <Small ws={[["send", 55.66], ["something", 55.84], ["that", 56.3]]} x={540} y={1500} size={150} stacked align="center" hi="something" />;
-  if (id === "F") return (<><CommentBar /><Curve id="cf" d={headArc(565, 860, 352)} ws={[["and", 59.5], ["I’ll", 59.64], ["send", 59.78], ["you", 59.98], ["the", 60.14], ["exact", 60.26]]} size={74} hi={["exact"]} /></>);
+  if (id === "F") return (<><CommentBar /><Curve id="cf" d={headArc(565, 860, 352)} ws={[["and", 59.5], ["I’ll", 59.64], ["send", 59.78], ["you", 59.98], ["the", 60.14], ["exact", 60.26]]} size={74} hi={["exact"]} out={60.52} /></>);
   return null;
 };
 /* camera: [src time, focal x, focal y, zoom]; focal point stays at the same place in frame while zooming */
@@ -168,7 +168,7 @@ const CAM: Record<string, [number, number, number, number][]> = {
   A: [[0, 640, 1500, 1.32], [0.45, 600, 1200, 1.06], [1.25, 600, 900, 1.02], [1.95, 540, 700, 1.05], [2.12, 680, 950, 1.3], [3.0, 680, 950, 1.24], [3.35, 600, 1000, 1.0], [4.3, 540, 700, 1.02]],
   B1: [[4.53, 480, 950, 1.28], [5.3, 480, 950, 1.22], [5.6, 540, 1000, 1.0], [5.95, 540, 600, 1.02]], B2: [[6.43, 540, 1500, 1.1], [7.0, 540, 1400, 1.0], [7.6, 540, 1000, 1.0], [8.2, 540, 700, 1.02]],
   C: [[13.83, 510, 950, 1.24], [14.6, 510, 950, 1.16], [14.95, 540, 1000, 1.0], [16.4, 540, 600, 1.01], [16.75, 540, 900, 1.03], [17.2, 540, 900, 1.05]],
-  D: [[17.6, 480, 900, 1.12], [18.3, 540, 1000, 1.0], [19.2, 540, 1200, 1.04], [19.45, 480, 1600, 1.16], [20.9, 480, 1600, 1.1], [21.25, 540, 1000, 1.0], [21.83, 540, 1000, 1.05]],
+  D: [[17.6, 480, 900, 1.12], [18.3, 540, 1000, 1.0], [19.2, 540, 1200, 1.04], [19.45, 480, 1600, 1.08], [20.9, 480, 1600, 1.04], [21.25, 540, 1000, 1.0], [21.83, 540, 1000, 1.05]],
   E1: [[51.8, 450, 950, 1.14], [52.3, 540, 900, 1.0], [53.7, 540, 900, 1.05], [53.95, 500, 1600, 1.16], [54.55, 540, 1700, 1.06], [55, 540, 1600, 1.08]], E2: [[55.53, 480, 1100, 1.3], [56.5, 480, 1100, 1.24], [56.72, 540, 900, 1.0], [57.1, 540, 900, 1.06]],
   F: [[57.6, 540, 700, 1.04], [58.0, 540, 1500, 1.0], [58.9, 540, 1650, 1.06], [59.4, 570, 950, 1.2], [60.4, 570, 950, 1.16], [60.7, 540, 1100, 1.0], [61.63, 540, 1100, 1.04]],
 };
