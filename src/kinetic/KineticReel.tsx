@@ -117,7 +117,7 @@ const CommentBar: React.FC = () => { // covers the old lime "COMMENT PROTOTYPE" 
 const Behind: React.FC<{ id: string }> = ({ id }) => {
   const s = useS();
   if (id === "A") return (<>
-    <Huge t="PROTOTYPE" a={0.32} out={1.98} y={330} h={420} />
+    <Huge t="PROTOTYPE" a={0.32} out={1.98} y={330} h={420} w={930} />
     <Huge t="ONE" a={3.12} y={235} h={225} x={270} w={420} fill={ICE} /><Huge t="EVENING" a={3.4} y={480} h={390} />
   </>);
   if (id === "B1") return <Huge t="PITCHING" a={5.44} y={250} h={410} />;
@@ -151,9 +151,9 @@ const Front: React.FC<{ id: string }> = ({ id }) => {
     <Small ws={[["already", 16.3]]} x={1010} y={1140} size={84} align="right" /><Small ws={[["working.", 16.72]]} x={1010} y={1222} size={126} align="right" hi="working." /></>);
   if (id === "D") return (<>
     <Small ws={[["so", 17.72], ["the", 17.96]]} x={60} y={330} size={96} out={19.2} />
-    <Curve id="cd" d="M 10 1640 C 330 1760 760 1720 1075 1500" ws={[["before", 18.26], ["the", 18.48], ["pitch,", 18.66]]} size={150} hi={["pitch,"]} out={19.2} slide={10} />
-    <Small ws={[["instead of", 19.4]]} x={110} y={1440} size={78} out={20.9} /><Small ws={[["polishing", 19.84], ["slides", 20.2]]} x={104} y={1530} size={134} out={20.9} />
-    <Swoosh d="M 50 1625 C 330 1570 700 1650 1030 1585" a={20.42} w={20} color="#FF4D5E" out={20.9} />
+    <Curve id="cd" d="M 10 1640 C 330 1760 760 1720 1075 1500" ws={[["before", 18.26], ["the", 18.48], ["pitch", 18.66]]} size={132} hi={["pitch"]} out={19.2} slide={3} />
+    <Small ws={[["instead of", 19.4]]} x={110} y={1440} size={78} out={20.9} /><Small ws={[["polishing", 19.84], ["slides", 20.2]]} x={104} y={1530} size={120} out={20.9} />
+    <Swoosh d="M 60 1612 C 330 1562 680 1630 980 1575" a={20.42} w={20} color="#FF4D5E" out={20.9} />
     <Small ws={[["I", 21.0], ["opened", 21.08]]} x={70} y={1420} size={120} />
     {s > 21.24 && <div style={{ position: "absolute", left: 540, top: 1690, transform: `translate(-50%,-50%) scale(${pop(s, 21.24, 10)})`, width: 560, height: 210, borderRadius: 60, background: "#fff", boxShadow: "0 30px 90px rgba(3,8,28,.6), 0 0 120px rgba(59,126,255,.6)", display: "flex", alignItems: "center", justifyContent: "center", gap: 26, fontFamily: GEI, fontWeight: 800, fontSize: 92, letterSpacing: "-.05em", color: "#121113" }}><Logo size={112} k={p(s, 21.3, 0.5)} />buildify</div>}
   </>);
@@ -166,11 +166,11 @@ const Front: React.FC<{ id: string }> = ({ id }) => {
 /* camera: [src time, focal x, focal y, zoom]; focal point stays at the same place in frame while zooming */
 const CAM: Record<string, [number, number, number, number][]> = {
   A: [[0, 640, 1500, 1.32], [0.45, 600, 1200, 1.06], [1.25, 600, 900, 1.02], [1.95, 540, 700, 1.05], [2.12, 680, 950, 1.3], [3.0, 680, 950, 1.24], [3.35, 600, 1000, 1.0], [4.3, 540, 700, 1.02]],
-  B1: [[4.53, 480, 950, 1.28], [5.3, 480, 950, 1.22], [5.6, 540, 1000, 1.0], [5.95, 540, 600, 1.02]], B2: [[6.43, 540, 1500, 1.1], [7.0, 540, 1400, 1.0], [7.6, 540, 1000, 1.0], [8.2, 540, 700, 1.02]],
+  B1: [[4.53, 200, 950, 1.16], [5.3, 200, 950, 1.1], [5.6, 540, 1000, 1.0], [5.95, 540, 600, 1.02]], B2: [[6.43, 540, 1500, 1.1], [7.0, 540, 1400, 1.0], [7.6, 540, 1000, 1.0], [8.2, 540, 700, 1.02]],
   C: [[13.83, 510, 950, 1.24], [14.6, 510, 950, 1.16], [14.95, 540, 1000, 1.0], [16.4, 540, 600, 1.01], [16.75, 540, 900, 1.03], [17.2, 540, 900, 1.05]],
   D: [[17.6, 480, 900, 1.12], [18.3, 540, 1000, 1.0], [19.2, 540, 1200, 1.04], [19.45, 480, 1600, 1.08], [20.9, 480, 1600, 1.04], [21.25, 540, 1000, 1.0], [21.83, 540, 1000, 1.05]],
   E1: [[51.8, 450, 950, 1.14], [52.3, 540, 900, 1.0], [53.7, 540, 900, 1.05], [53.95, 500, 1600, 1.16], [54.55, 540, 1700, 1.06], [55, 540, 1600, 1.08]], E2: [[55.53, 480, 1100, 1.3], [56.5, 480, 1100, 1.24], [56.72, 540, 900, 1.0], [57.1, 540, 900, 1.06]],
-  F: [[57.6, 540, 700, 1.04], [58.0, 540, 1500, 1.0], [58.9, 540, 1650, 1.06], [59.4, 570, 950, 1.2], [60.4, 570, 950, 1.16], [60.7, 540, 1100, 1.0], [61.63, 540, 1100, 1.04]],
+  F: [[57.6, 540, 700, 1.04], [58.0, 540, 1500, 1.0], [58.9, 540, 1650, 1.02], [59.4, 540, 950, 1.05], [60.4, 540, 950, 1.04], [60.7, 540, 1100, 1.0], [61.63, 540, 1100, 1.04]],
 };
 const cam = (id: string, s: number) => { const k = CAM[id], T = k.map((q) => q[0]), v = (i: number) => interpolate(s, T, k.map((q) => q[i]), { ...cl, easing: Easing.inOut(Easing.cubic) }); return [v(1), v(2), v(3)]; };
 
