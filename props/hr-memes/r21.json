@@ -1,0 +1,127 @@
+{
+ "id": "r21-hr-mode-activated",
+ "fps": 30,
+ "hook": "When you have a college presentation during work hours 🎓",
+ "hookHi": "college presentation",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 0.4,
+   "t1": 2.5,
+   "text": "Falguni, you are not camera ready 😏"
+  },
+  {
+   "t0": 2.5,
+   "t1": 4.6,
+   "text": "You haven't done your makeup!"
+  },
+  {
+   "t0": 4.6,
+   "t1": 9.1,
+   "text": "I had my final capstone in college today…"
+  },
+  {
+   "t0": 11.9,
+   "t1": 12.7,
+   "text": "I am so sorry 🙏"
+  },
+  {
+   "t0": 12.7,
+   "t1": 16.9,
+   "text": "What were you doing in college during working hours? 🧐"
+  },
+  {
+   "t0": 16.9,
+   "t1": 21.4,
+   "text": "My final capstone presentation… I informed Atharva in the morning!"
+  },
+  {
+   "t0": 22.4,
+   "t1": 24.0,
+   "text": "That's it."
+  },
+  {
+   "t0": 24.0,
+   "t1": 26.0,
+   "text": "Sorry, my HR mode activated 😂"
+  },
+  {
+   "t0": 26.0,
+   "t1": 30.5,
+   "text": "It was just my capstone final presentation today!"
+  }
+ ],
+ "punches": [
+  {
+   "t": 12.7
+  },
+  {
+   "t": 24.0
+  }
+ ],
+ "stickers": [
+  {
+   "t": 1.0,
+   "emoji": "💄",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 13.5,
+   "emoji": "🧐",
+   "x": 830,
+   "y": 1100
+  },
+  {
+   "t": 24.3,
+   "emoji": "😂",
+   "x": 60,
+   "y": 1090
+  }
+ ],
+ "music": "Scheming_Weasel_faster",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0,
+ "parts": [
+  {
+   "clip": [
+    0,
+    25.95
+   ]
+  },
+  {
+   "meme": "jazbaat",
+   "cuts": [
+    [
+     0.45,
+     3.95
+    ]
+   ],
+   "caps": [
+    {
+     "t0": 0.45,
+     "t1": 2.05,
+     "text": "Waqt badal diya!"
+    },
+    {
+     "t0": 2.05,
+     "t1": 3.05,
+     "text": "Jazbaat badal diye! 😭"
+    },
+    {
+     "t0": 3.05,
+     "t1": 4,
+     "text": "Zindagi badal di!"
+    }
+   ],
+   "pos": "70% 50%"
+  },
+  {
+   "clip": [
+    25.95,
+    30.5
+   ]
+  }
+ ]
+}

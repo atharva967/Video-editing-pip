@@ -1,0 +1,140 @@
+{
+ "id": "r09-hates-sweets",
+ "fps": 30,
+ "hook": "\"I hate sweets\" said no Indian ever 🍬",
+ "hookHi": "I hate sweets",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 1.0,
+   "t1": 5.0,
+   "text": "1️⃣ I love pizza with ketchup"
+  },
+  {
+   "t0": 5.0,
+   "t1": 8.0,
+   "text": "2️⃣ I hate sweets"
+  },
+  {
+   "t0": 8.0,
+   "t1": 11.0,
+   "text": "3️⃣ I am six foot"
+  },
+  {
+   "t0": 11.0,
+   "t1": 15.5,
+   "text": "I know the answer"
+  },
+  {
+   "t0": 17.6,
+   "t1": 22.1,
+   "text": "Everyone knows the answer, I think 😏"
+  },
+  {
+   "t0": 24.8,
+   "t1": 28.3,
+   "text": "Nobody in the world hates sweets!"
+  },
+  {
+   "t0": 28.3,
+   "t1": 30.4,
+   "text": "So true"
+  },
+  {
+   "t0": 30.4,
+   "t1": 34.9,
+   "text": "Except people who can't have sugar after their 50s"
+  },
+  {
+   "t0": 35.8,
+   "t1": 40.3,
+   "text": "They don't hate it, they just have to avoid it"
+  },
+  {
+   "t0": 45.0,
+   "t1": 49.0,
+   "text": "Everyone is right!"
+  }
+ ],
+ "punches": [
+  {
+   "t": 24.8
+  }
+ ],
+ "stickers": [
+  {
+   "t": 25.0,
+   "emoji": "🍬",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 28.5,
+   "emoji": "💯",
+   "x": 830,
+   "y": 1100
+  }
+ ],
+ "music": "Merry_Go",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0,
+ "parts": [
+  {
+   "clip": [
+    0,
+    9.4
+   ]
+  },
+  {
+   "clip": [
+    11.04,
+    19.25
+   ]
+  },
+  {
+   "meme": "samjhre-o",
+   "cuts": [
+    [
+     0.15,
+     1.1
+    ],
+    [
+     1.75,
+     2.8
+    ]
+   ],
+   "caps": [
+    {
+     "t0": 0.3,
+     "t1": 1.1,
+     "text": "Samjhre o? 👉"
+    },
+    {
+     "t0": 1.85,
+     "t1": 2.8,
+     "text": "Samjhre o?!"
+    }
+   ],
+   "pos": "78% 50%"
+  },
+  {
+   "clip": [
+    19.25,
+    23.63
+   ]
+  },
+  {
+   "clip": [
+    24.35,
+    43.59
+   ]
+  },
+  {
+   "clip": [
+    44.73,
+    49.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "id": "r02-not-an-interview",
+ "fps": 30,
+ "hook": "Our first team call with cameras ON 😶",
+ "hookHi": "cameras ON",
+ "label": "Fun Friday 🎉",
+ "captions": [
+  {
+   "t0": 1.0,
+   "t1": 2.5,
+   "text": "Why are you so serious guys?"
+  },
+  {
+   "t0": 2.5,
+   "t1": 7.0,
+   "text": "It's not an interview call 😅"
+  },
+  {
+   "t0": 11.0,
+   "t1": 15.5,
+   "text": "Everyone looks like an interview is about to happen"
+  },
+  {
+   "t0": 16.0,
+   "t1": 20.5,
+   "text": "First time seeing everyone, that's why we're nervous"
+  },
+  {
+   "t0": 21.0,
+   "t1": 24.0,
+   "text": "Nervous or excited?"
+  },
+  {
+   "t0": 24.0,
+   "t1": 27.0,
+   "text": "Mixed feelings 😬"
+  },
+  {
+   "t0": 27.0,
+   "t1": 31.5,
+   "text": "Want to see each other more often?"
+  },
+  {
+   "t0": 35.0,
+   "t1": 38.0,
+   "text": "More often sounds better!"
+  }
+ ],
+ "punches": [
+  {
+   "t": 2.5
+  },
+  {
+   "t": 24.0
+  }
+ ],
+ "stickers": [
+  {
+   "t": 3.0,
+   "emoji": "😅",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 25.0,
+   "emoji": "😬",
+   "x": 830,
+   "y": 1100
+  }
+ ],
+ "music": "Investigations",
+ "musicStart": 0,
+ "musicVol": 0.16,
+ "clipVol": 1.0,
+ "parts": [
+  {
+   "clip": [
+    1.56,
+    5.0
+   ]
+  },
+  {
+   "meme": "gajab-bezzati",
+   "cuts": [
+    [
+     0.6,
+     2.4
+    ]
+   ],
+   "caps": [
+    {
+     "t0": 0.6,
+     "t1": 2.4,
+     "text": "Gajab bezzati hai yaar 💀"
+    }
+   ],
+   "pos": "58% 50%"
+  },
+  {
+   "clip": [
+    10.9,
+    34.23
+   ]
+  },
+  {
+   "clip": [
+    35.05,
+    38.0
+   ]
+  }
+ ]
+}
