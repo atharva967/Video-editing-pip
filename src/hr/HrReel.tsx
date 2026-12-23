@@ -23,18 +23,18 @@ const font = (fam: string, file: string, w: string) => {
   }
   return `"${fam}"`;
 };
-const MONT = font("Montserrat", "Montserrat-latin.woff2", "600 900");
-const useFonts = () => {
+export const MONT = font("Montserrat", "Montserrat-latin.woff2", "600 900");
+export const useFonts = () => {
   const [h] = useState(() => delayRender("fonts"));
   useEffect(() => { Promise.allSettled(faces.map((f) => f.loaded)).then(() => continueRender(h)); }, [h]);
 };
 
-const RED = "#EF4444", INK = "#0C0C0C";
-const VW = 1080, VH = 810, VY = 470; // video window: 4:3 crop of the 16:9 call (sides trimmed)
+export const RED = "#EF4444", INK = "#0C0C0C";
+export const VW = 1080, VH = 810, VY = 470; // video window: 4:3 crop of the 16:9 call (sides trimmed)
 
 export const hrReelFrames = (p: HrReelProps) => Math.round((p.dur + (p.endSec ?? 1.6)) * p.fps);
 
-const Hook: React.FC<{ text: string; hi?: string }> = ({ text, hi }) => {
+export const Hook: React.FC<{ text: string; hi?: string }> = ({ text, hi }) => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
   const s = spring({ frame: f, fps, config: { damping: 12, stiffness: 140 } });
   const parts = hi ? text.split(hi) : [text];
@@ -47,7 +47,7 @@ const Hook: React.FC<{ text: string; hi?: string }> = ({ text, hi }) => {
   );
 };
 
-const Captions: React.FC<{ caps: HrReelProps["captions"] }> = ({ caps }) => {
+export const Captions: React.FC<{ caps: HrReelProps["captions"] }> = ({ caps }) => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig(); const t = f / fps;
   const c = caps.find((c) => t >= c.t0 && t < c.t1);
   if (!c) return null;
@@ -59,14 +59,14 @@ const Captions: React.FC<{ caps: HrReelProps["captions"] }> = ({ caps }) => {
   );
 };
 
-const Sticker: React.FC<{ s: HrReelProps["stickers"][number] }> = ({ s }) => {
+export const Sticker: React.FC<{ s: HrReelProps["stickers"][number] }> = ({ s }) => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
   const k = spring({ frame: f, fps, config: { damping: 8, stiffness: 180 } });
   const o = interpolate(f, [0, 3, 34, 42], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <div style={{ position: "absolute", left: s.x, top: s.y, fontSize: s.size ?? 150, transform: `scale(${k}) rotate(${(1 - k) * -30}deg)`, opacity: o, fontFamily: "Noto Color Emoji" }}>{s.emoji}</div>;
 };
 
-const EndTag: React.FC = () => {
+export const EndTag: React.FC = () => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
   const s = spring({ frame: f, fps, config: { damping: 14 } });
   return (

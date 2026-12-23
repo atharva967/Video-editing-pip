@@ -1,3 +1,4 @@
+import { HrMemeReel, HrMemeReelProps, hrMemeFrames } from "./hr/HrMemeReel";
 import { ColdCallReel, COLDCALL_FRAMES } from "./coldcall/ColdCallReel";
 import { Composition } from "remotion";
 import { ClientSaidWhat, reelFrames, type ReelProps } from "./reel/ClientSaidWhat";
@@ -166,5 +167,6 @@ export const RemotionRoot: React.FC = () => (
     calculateMetadata={({ props }) => ({ durationInFrames: Math.round((props.duration ?? 10) * 30) })}
   />
   <Composition id="ColdCallReel" component={ColdCallReel} durationInFrames={COLDCALL_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="HrMemeReel" component={HrMemeReel} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{ parts: [] } as unknown as HrMemeReelProps} calculateMetadata={({ props }) => ({ durationInFrames: hrMemeFrames(props) })} />
   </>
 );
