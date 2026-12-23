@@ -1,3 +1,4 @@
+import { ColdCallReel, COLDCALL_FRAMES } from "./coldcall/ColdCallReel";
 import { Composition } from "remotion";
 import { ClientSaidWhat, reelFrames, type ReelProps } from "./reel/ClientSaidWhat";
 import { DmImage } from "./gifs/DmImage";
@@ -164,5 +165,6 @@ export const RemotionRoot: React.FC = () => (
     defaultProps={{} as SeatViewReelProps}
     calculateMetadata={({ props }) => ({ durationInFrames: Math.round((props.duration ?? 10) * 30) })}
   />
+  <Composition id="ColdCallReel" component={ColdCallReel} durationInFrames={COLDCALL_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
