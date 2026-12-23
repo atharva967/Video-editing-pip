@@ -55,7 +55,7 @@ const Meme: React.FC<{ q: Extract<Part, { meme: string }>; n: number }> = ({ q, 
   </AbsoluteFill>;
 };
 const MemeCap: React.FC<{ text: string; on: number; off: number; y: number }> = ({ text, on, off, y }) => { const f = useCurrentFrame(), { fps } = useVideoConfig(); if (f < on || f >= off) return null; const s = spring({ frame: f - on, fps, config: { damping: 11, stiffness: 210 } });
-  return <div style={{ position: "absolute", top: y, left: 50, right: 50, textAlign: "center", transform: `scale(${0.6 + 0.4 * s})` }}><span style={{ fontFamily: MONT, fontWeight: 900, fontSize: 104, lineHeight: 1.08, color: "#FFE14D", WebkitTextStroke: "16px #000", paintOrder: "stroke fill", textTransform: "uppercase" }}>{text}</span></div>; };
+  return <div style={{ position: "absolute", top: y, left: 50, right: 50, textAlign: "center", transform: `scale(${0.6 + 0.4 * s})` }}><span style={{ fontFamily: MONT, fontWeight: 900, fontSize: text.length > 18 ? 88 : 104, lineHeight: 1.08, color: "#FFE14D", WebkitTextStroke: "16px #000", paintOrder: "stroke fill", textTransform: "uppercase" }}>{text}</span></div>; };
 
 export const HrMemeReel: React.FC<HrMemeReelProps> = (p) => {
   useFonts(); let at = 0; const L = p.parts.map((q) => { const s = at, n = len(q); at += n; return { q, s, n }; }), total = at, memes = L.filter((x) => !("clip" in x.q));
