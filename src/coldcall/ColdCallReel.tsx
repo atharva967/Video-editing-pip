@@ -1,14 +1,12 @@
 // TechnoTribes cold-call reel (1080x1920, 30fps). Layers: webcam (2x) -> type behind her -> cut-out -> graphics -> captions. Times are seconds on the cut.
 import React from "react";
 import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame } from "remotion";
-import data from "./data.json"; import env from "./env.json";
+import data from "./data.json"; import env from "./env.json"; import { FONT_DATA } from "./fonts";
 
 export const COLDCALL_FRAMES = 1896; const FPS = 30, END = 61.07, BGC = "#0C0C0C", OR = "#FF8A2B";
 type Piece = { a: number; b: number; t: number; d: number; who: string; cx: number }; type Cap = { who: string; a: number; b: number; ws: [number, number, string][] };
 const P = data.pieces as unknown as Piece[], CAPS = data.caps as unknown as Cap[];
-/* a stalled font request is retried rather than waited on; rendering only continues once the font is in */
-const font = (n: string, f: string, w: string) => { if (typeof document !== "undefined") { const h = delayRender(n); let done = false; const go = (k: number) => { if (done) return; const x = new FontFace(n, `url('${staticFile("fonts/" + f)}?r=${k}') format('woff2')`, { weight: w });
-  x.load().then(() => { if (!done) { done = true; document.fonts.add(x); continueRender(h); } }, () => setTimeout(() => go(k + 1), 300)); setTimeout(() => go(k + 1), 6000); }; go(0); } return `"${n}"`; };
+const font = (n: string, f: string, w: string) => { if (typeof document !== "undefined") { const h = delayRender(n), x = new FontFace(n, Uint8Array.from(atob(FONT_DATA[f]), (c) => c.charCodeAt(0)), { weight: w }); document.fonts.add(x); x.load().then(() => continueRender(h)); } return `"${n}"`; };
 const BIG = font("Anton", "Anton.woff2", "400"), GEI = font("Geist", "Geist.woff2", "400 900"), SYN = font("Syne", "Syne.woff2", "400 800"), MONO = font("JBM", "JetBrainsMono-latin.woff2", "400 800");
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const, ease = Easing.bezier(0.16, 1, 0.3, 1);
 const useT = () => useCurrentFrame() / FPS;
