@@ -6,8 +6,9 @@ import data from "./data.json"; import env from "./env.json";
 export const COLDCALL_FRAMES = 1896; const FPS = 30, END = 61.07, BGC = "#0C0C0C", OR = "#FF8A2B";
 type Piece = { a: number; b: number; t: number; d: number; who: string; cx: number }; type Cap = { who: string; a: number; b: number; ws: [number, number, string][] };
 const P = data.pieces as unknown as Piece[], CAPS = data.caps as unknown as Cap[];
-const faces: FontFace[] = [];
-const font = (n: string, f: string, w: string) => { if (typeof document !== "undefined") { const x = new FontFace(n, `url('${staticFile("fonts/" + f)}') format('woff2')`, { weight: w }); document.fonts.add(x); faces.push(x); const h = delayRender(n); x.load().then(() => continueRender(h), () => continueRender(h)); } return `"${n}"`; };
+/* a stalled font request is retried rather than waited on; rendering only continues once the font is in */
+const font = (n: string, f: string, w: string) => { if (typeof document !== "undefined") { const h = delayRender(n); let done = false; const go = (k: number) => { if (done) return; const x = new FontFace(n, `url('${staticFile("fonts/" + f)}?r=${k}') format('woff2')`, { weight: w });
+  x.load().then(() => { if (!done) { done = true; document.fonts.add(x); continueRender(h); } }, () => setTimeout(() => go(k + 1), 300)); setTimeout(() => go(k + 1), 6000); }; go(0); } return `"${n}"`; };
 const BIG = font("Anton", "Anton.woff2", "400"), GEI = font("Geist", "Geist.woff2", "400 900"), SYN = font("Syne", "Syne.woff2", "400 800"), MONO = font("JBM", "JetBrainsMono-latin.woff2", "400 800");
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const, ease = Easing.bezier(0.16, 1, 0.3, 1);
 const useT = () => useCurrentFrame() / FPS;
@@ -29,19 +30,16 @@ const Huge: React.FC<{ t: string; a: number; b: number; y: number; h: number; w?
   return <div style={{ position: "absolute", left: 540, top: y, height: h, transform: `translate(-50%,0) scale(${sx * (1 + 0.015 * (s - a))},1)`, opacity: 1 - o, filter: `blur(${o * 14}px) drop-shadow(0 10px 24px rgba(40,10,0,.45))`, display: "flex", whiteSpace: "pre", fontFamily: BIG, fontSize: fs, lineHeight: 1 }}>
     {t.split("").map((c, i) => { const k = pop(s, a + i * 0.024), q = p(s, a + i * 0.024, 0.14); return <span key={i} style={{ display: "inline-block", marginTop: -fs * 0.17, paddingTop: fs * 0.04, transformOrigin: "50% 100%", transform: `translateY(${(1 - k) * h * 0.5}px) scaleY(${0.5 + 0.5 * k})`, opacity: q, backgroundImage: fill, WebkitBackgroundClip: "text", color: "transparent" }}>{c}</span>; })}</div>; };
 const WHITE = "linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 55%,#FFD2A6 100%)", RED = "linear-gradient(180deg,#FFB3A8 0%,#EF4444 45%,#7D1212 100%)";
-const Behind: React.FC = () => { const s = useT(), n = Math.max(1, 3 - Math.floor((s - 3.4) / 0.4)); return <>
-  <Huge t="STRANGER" a={1.14} b={2.5} y={250} h={430} />
-  {s >= 3.4 && s < 4.66 && <Huge key={n} t={`0:0${n}`} a={3.4 + (3 - n) * 0.4} b={9} y={235} h={470} w={940} fill={WHITE} />}
-  <Huge t="COLD" a={5.42} b={6.9} y={200} h={300} w={900} fill={WHITE} /><Huge t="CALLING" a={5.62} b={6.9} y={490} h={330} />
-  <Huge t="MY FIRST" a={7.44} b={9.36} y={200} h={290} w={960} fill={WHITE} /><Huge t="COLD CALL" a={7.94} b={9.36} y={480} h={330} />
-  <Huge t="NO WEBSITE" a={27.26} b={27.84} y={270} h={420} fill={RED} />
-  <Huge t="WEBSITES" a={43.5} b={44.5} y={250} h={430} />
-  <Huge t="FIRST" a={59.1} b={61.2} y={205} h={280} w={760} fill={WHITE} /><Huge t="CLIENT" a={59.36} b={61.2} y={470} h={360} /></>; };
+const Behind: React.FC = () => <>
+  <Huge t="STRANGER" a={1.14} b={2.5} y={165} h={390} /><Huge t="SECONDS" a={3.9} b={4.62} y={165} h={390} fill={WHITE} />
+  <Huge t="COLD CALLING" a={5.42} b={6.9} y={165} h={390} /><Huge t="FIRST CALL" a={7.44} b={9.36} y={165} h={390} fill={WHITE} />
+  <Huge t="NO WEBSITE" a={27.22} b={27.84} y={165} h={390} fill={RED} /><Huge t="WEBSITES" a={43.5} b={44.5} y={165} h={390} />
+  <Huge t="FIRST CLIENT" a={59.1} b={61.2} y={165} h={390} /></>;
 
 const bub: React.CSSProperties = { position: "absolute", fontFamily: GEI, color: "#fff" };
 /* call status, using the real call clock (so it jumps with the edits) */
-const CallPill: React.FC = () => { const s = useT(); if (s < 11.87 || s > 57.4) return null; const { q } = cam(s), over = s > 56.98; const src = Math.min(98, Math.max(0, q.a + ((s - q.t) / q.d) * (q.b - q.a) - 29.8)), k = pop(s, 11.87), o = p(s, 57.2, 0.2);
-  return <div style={{ ...bub, left: 540, top: 118, transform: `translate(-50%,${(1 - k) * -120 - o * 160}px)`, display: "flex", alignItems: "center", gap: 18, background: "rgba(12,12,12,.82)", borderRadius: 99, padding: "15px 32px 15px 24px", fontSize: 36, fontWeight: 700, letterSpacing: "-.02em", whiteSpace: "nowrap" }}>
+const CallPill: React.FC = () => { const s = useT(); if (s < 11.87 || s > 57.4) return null; const { q } = cam(s), over = s > 56.98; const src = Math.min(98, Math.max(0, q.a + ((s - q.t) / q.d) * (q.b - q.a) - 29.8)), k = pop(s, 11.87), o = p(s, 57.2, 0.2) + (p(s, 27.1, 0.14) - p(s, 27.9, 0.25)) + (p(s, 43.36, 0.14) - p(s, 44.55, 0.25));
+  return <div style={{ ...bub, left: 540, top: 118, transform: `translate(-50%,${(1 - k) * -120 - o * 260}px)`, display: "flex", alignItems: "center", gap: 18, background: "rgba(12,12,12,.82)", borderRadius: 99, padding: "15px 32px 15px 24px", fontSize: 36, fontWeight: 700, letterSpacing: "-.02em", whiteSpace: "nowrap" }}>
     <svg width="38" height="38" viewBox="0 0 24 24" style={{ transform: over ? "rotate(135deg)" : undefined }}><path fill={over ? "#EF4444" : "#35D07F"} d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" /></svg>
     {over ? "Call ended" : "First cold call"}<span style={{ fontFamily: MONO, fontWeight: 600, color: OR, fontVariantNumeric: "tabular-nums" }}>{`${Math.floor(src / 60)}:${String(Math.floor(src % 60)).padStart(2, "0")}`}</span></div>; };
 const Dial: React.FC = () => { const s = useT(); if (s < 10.05 || s > 12) return null; const o = p(s, 11.8, 0.18), d = ".".repeat(1 + (Math.floor(s * 4) % 3));
