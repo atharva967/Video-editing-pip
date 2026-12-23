@@ -12,5 +12,5 @@ for p in D["pieces"]:
     p.pop("tr", None); a, b = round(p["t"] * 30), round((p["t"] + p["d"]) * 30); k = [i for i in X if a <= i < b]
     if len(k) < 5 or p["who"] == "R": continue
     x = np.array([X[i] for i in k]); x = np.array([np.median(x[max(0, i - 2):i + 3]) for i in range(len(x))]); w = np.exp(-.5 * (np.arange(-6, 7) / 2.4) ** 2); w /= w.sum(); s = np.convolve(np.pad(x, 6, mode="edge"), w, "valid")
-    if round(p["t"], 2) in (4.67, 7.53, 20.2, 57.33):   # the moments she really leans p["tr"] = [[round(i / 30, 3), round(float(q))] for i, q in zip(k, s)]; print(round(p["t"], 2), round(p["d"], 2), [q[1] for q in p["tr"]][::2])
+    if round(p["t"], 2) in (4.67, 7.53, 20.2):   # the moments she really leans p["tr"] = [[round(i / 30, 3), round(float(q))] for i, q in zip(k, s)]; print(round(p["t"], 2), round(p["d"], 2), [q[1] for q in p["tr"]][::2])
 json.dump(D, open(F, "w"))
