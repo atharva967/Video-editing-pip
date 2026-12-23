@@ -1,12 +1,13 @@
 // TechnoTribes cold-call reel (1080x1920, 30fps). Layers: webcam (2x) -> type behind her -> cut-out -> graphics -> captions. Times are seconds on the cut.
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, continueRender, delayRender, interpolate, spring, staticFile, useCurrentFrame } from "remotion";
 import data from "./data.json"; import env from "./env.json"; import { FONT_DATA } from "./fonts";
 
 export const COLDCALL_FRAMES = 1896; const FPS = 30, END = 61.07, BGC = "#0C0C0C", OR = "#FF8A2B";
-type Piece = { a: number; b: number; t: number; d: number; who: string; cx: number }; type Cap = { who: string; a: number; b: number; ws: [number, number, string][] };
+type Piece = { a: number; b: number; t: number; d: number; who: string; cx: number; tr?: [number, number][] }; type Cap = { who: string; a: number; b: number; ws: [number, number, string][] };
 const P = data.pieces as unknown as Piece[], CAPS = data.caps as unknown as Cap[];
-const font = (n: string, f: string, w: string) => { if (typeof document !== "undefined") { const h = delayRender(n), x = new FontFace(n, Uint8Array.from(atob(FONT_DATA[f]), (c) => c.charCodeAt(0)), { weight: w }); document.fonts.add(x); x.load().then(() => continueRender(h)); } return `"${n}"`; };
+const faces: FontFace[] = [];
+const font = (n: string, f: string, w: string) => { if (typeof document !== "undefined") { const x = new FontFace(n, Uint8Array.from(atob(FONT_DATA[f]), (c) => c.charCodeAt(0)), { weight: w }); document.fonts.add(x); x.load().catch(() => {}); faces.push(x); } return `"${n}"`; };
 const BIG = font("Anton", "Anton.woff2", "400"), GEI = font("Geist", "Geist.woff2", "400 900"), SYN = font("Syne", "Syne.woff2", "400 800"), MONO = font("JBM", "JetBrainsMono-latin.woff2", "400 800");
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const, ease = Easing.bezier(0.16, 1, 0.3, 1);
 const useT = () => useCurrentFrame() / FPS;
@@ -19,7 +20,7 @@ const Z = [1.0, 1.1, 1.03, 1.14, 1.01, 1.08]; const WIDE: [number, number][] = [
 let lastX = 640, zi = 0, lastWho = "";
 const FR = P.map((q) => { if (Math.abs(q.cx - lastX) > 26 || q.who !== lastWho) lastX = Math.min(705, Math.max(585, q.cx)); if (q.d > 0.45) zi++; lastWho = q.who; const wide = WIDE.some(([a, b]) => q.t < b - 0.1 && q.t + q.d > a + 0.1); return { x: lastX, z: q.who === "R" ? 1.1 : wide ? (zi % 2 ? 1.0 : 1.05) : Z[zi % Z.length] }; });
 const cam = (t: number) => { let i = P.length - 1; while (i > 0 && P[i].t > t + 0.001) i--; const q = P[i], f = FR[i]; let z = f.z + (t - q.t) * 0.014;
-  if (q.who === "R") { const k = Math.floor((t - q.t) / 0.6); z = [1.0, 1.14, 1.3][Math.min(2, k)]; } if (t >= P[P.length - 1].t + q.d) z = f.z; return { x: f.x, z, q }; };
+  if (q.who === "R") { const k = Math.floor((t - q.t) / 0.6); z = [1.0, 1.14, 1.3][Math.min(2, k)]; } if (t >= P[P.length - 1].t + q.d) z = f.z; const x = q.tr ? interpolate(t, q.tr.map((k) => k[0]), q.tr.map((k) => k[1] - 12), cl) : f.x; return { x, z, q }; };
 const Stage: React.FC<{ children: React.ReactNode }> = ({ children }) => { const { x, z } = cam(useT());
   return <div style={{ position: "absolute", left: 0, top: 0, width: 2560, height: 1440, transformOrigin: "0 0", transform: `translate(${540 - x * 2 * z}px,${770 - 600 * z}px) scale(${z})` }}>{children}</div>; };
 
@@ -78,7 +79,8 @@ const End: React.FC = () => { const s = useCurrentFrame() / FPS, k = pop(s, 0.04
     <div style={{ position: "absolute", width: 1080, top: 1070, textAlign: "center", fontFamily: GEI, fontWeight: 700, fontSize: 48, letterSpacing: "-.035em", color: "#E8E8E8", opacity: r }}>We build personalized websites.</div>
     <div style={{ position: "absolute", width: 1080, top: 1146, textAlign: "center", fontFamily: MONO, fontWeight: 500, fontSize: 36, color: OR, opacity: r }}>technotribes.ai</div></AbsoluteFill>; };
 
-export const ColdCallReel: React.FC = () => { const f = useCurrentFrame(), s = f / FPS, fg = FG.some(([a, b]) => f >= Math.floor(a * FPS + 1e-6) && f <= Math.floor(b * FPS + 1e-6));
+export const ColdCallReel: React.FC = () => { const [h] = useState(() => delayRender("fonts")); useEffect(() => { Promise.allSettled(faces.map((x) => x.loaded)).then(() => continueRender(h)); }, [h]);
+  const f = useCurrentFrame(), s = f / FPS, fg = FG.some(([a, b]) => f >= Math.floor(a * FPS + 1e-6) && f <= Math.floor(b * FPS + 1e-6));
   return <AbsoluteFill style={{ background: BGC, overflow: "hidden" }}>
     <Audio src={staticFile("coldcall/mix.wav")} />
     <Sequence durationInFrames={1832} layout="none"><Stage><Img src={staticFile("coldcall/top.jpg")} style={{ position: "absolute", left: 0, top: -299, width: 2560, height: 300 }} /><OffthreadVideo muted src={staticFile("coldcall/src.mp4")} style={{ position: "absolute", left: 0, top: 0, width: 2560, height: 1440 }} /></Stage>
