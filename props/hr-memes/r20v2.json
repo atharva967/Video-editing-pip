@@ -1,0 +1,53 @@
+{
+ "id": "r20-laugh-montage",
+ "fps": 30,
+ "hook": "POV: our first Fun Friday call 😂",
+ "hookHi": "Fun Friday",
+ "label": "Fun Friday 🎉",
+ "captions": [],
+ "punches": [],
+ "stickers": [
+  {
+   "t": 4.0,
+   "emoji": "😂",
+   "x": 70,
+   "y": 500
+  },
+  {
+   "t": 15.2,
+   "emoji": "🤣",
+   "x": 830,
+   "y": 1100
+  },
+  {
+   "t": 21.6,
+   "emoji": "😆",
+   "x": 60,
+   "y": 1090
+  },
+  {
+   "t": 29.6,
+   "emoji": "😂",
+   "x": 840,
+   "y": 500
+  },
+  {
+   "t": 37.6,
+   "emoji": "🥳",
+   "x": 70,
+   "y": 500
+  }
+ ],
+ "music": "Monkeys_Spinning_Monkeys",
+ "musicStart": 0,
+ "musicVol": 0.32,
+ "clipVol": 1,
+ "parts": [
+  {
+   "clip": [
+    0,
+    40.0
+   ]
+  }
+ ]
+}

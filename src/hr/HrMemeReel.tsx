@@ -5,7 +5,7 @@ import { AbsoluteFill, Audio, Easing, Freeze, OffthreadVideo, Sequence, interpol
 import { Captions, EndTag, Hook, HrReelProps, INK, MONT, RED, Sticker, VH, VW, VY, useFonts } from "./HrReel";
 
 type Cap = { t0: number; t1: number; text: string };
-type Part = { clip: [number, number]; zoom?: number; still?: number } | { meme: string; cuts: [number, number][]; caps: Cap[]; vol?: number; pos?: string } | { card: string; sub: string; dur: number };
+type Part = { clip: [number, number]; zoom?: number; still?: number } | { meme: string; cuts: [number, number][]; caps: Cap[]; vol?: number; pos?: string; plain?: boolean } | { card: string; sub: string; dur: number };
 export type HrMemeReelProps = Omit<HrReelProps, "dur"> & { parts: Part[] };
 const FPS = 30, fr = (s: number) => Math.round(s * FPS);
 const len = (p: Part) => ("clip" in p ? fr(p.clip[1] - p.clip[0]) : "card" in p ? fr(p.dur) : p.cuts.reduce((a, [x, y]) => a + fr(y - x), 0));
@@ -43,15 +43,15 @@ const Card: React.FC<{ text: string; sub: string; n: number }> = ({ text, sub })
 
 const Meme: React.FC<{ q: Extract<Part, { meme: string }>; n: number }> = ({ q, n }) => {
   const f = useCurrentFrame(), src = staticFile(`hr/memes/${q.meme}.mp4`); let at = 0;
-  const shake = f < 7 ? Math.sin(f * 2.6) * (7 - f) * 4 : 0;
+  const shake = q.plain ? 0 : f < 7 ? Math.sin(f * 2.6) * (7 - f) * 4 : 0;
   return <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
-    {q.cuts.map(([a, b], i) => { const from = at, m = fr(b - a); at += m; const base = 1.01 + i * 0.1, z = f < from ? base : base + interpolate(f - from, [0, m], [0, 0.05], cl) + (i === 0 ? interpolate(f, [0, 7], [0.22, 0], { ...cl, easing: Easing.out(Easing.cubic) }) : 0);
+    {q.cuts.map(([a, b], i) => { const from = at, m = fr(b - a); at += m; const base = 1.01 + i * 0.1, z = f < from ? base : base + interpolate(f - from, [0, m], [0, 0.05], cl) + (i === 0 && !q.plain ? interpolate(f, [0, 7], [0.22, 0], { ...cl, easing: Easing.out(Easing.cubic) }) : 0);
       const wide = q.pos !== undefined;
       return <Sequence key={i} from={from} durationInFrames={m} layout="none">{wide && <OffthreadVideo src={src} startFrom={fr(a)} muted style={{ position: "absolute", width: 1080, height: 1920, objectFit: "cover", objectPosition: q.pos, transform: "scale(1.15)", filter: "blur(16px) brightness(.4)" }} />}
         <div style={wide ? { position: "absolute", left: 0, top: WY, width: 1080, height: WH, overflow: "hidden", borderTop: "6px solid #fff", borderBottom: "6px solid #fff" } : { position: "absolute", inset: 0 }}><OffthreadVideo src={src} startFrom={fr(a)} volume={(k) => interpolate(k, [0, 2, m - 2, m], [0, 1, 1, 0], cl) * (q.vol ?? 1)} style={{ position: "absolute", width: 1080, height: wide ? WH : 1920, objectFit: "cover", objectPosition: q.pos ?? "50% 50%", transform: `translateX(${shake}px) scale(${z})`, transformOrigin: "46% 34%" }} /></div>
         {q.caps.filter((c) => c.t0 < b && c.t1 > a).map((c, j) => <MemeCap key={j} y={q.pos !== undefined ? 1400 : 1240} text={c.text} on={fr(Math.max(0, c.t0 - a))} off={fr(c.t1 - a)} />)}</Sequence>; })}
     <AbsoluteFill style={{ background: "#fff", opacity: interpolate(f, [0, 5], [0.85, 0], cl) }} />
-    <Audio src={staticFile("sfx/boom.wav")} volume={0.55} />
+    {!q.plain && <Audio src={staticFile("sfx/boom.wav")} volume={0.55} />}
   </AbsoluteFill>;
 };
 const MemeCap: React.FC<{ text: string; on: number; off: number; y: number }> = ({ text, on, off, y }) => { const f = useCurrentFrame(), { fps } = useVideoConfig(); if (f < on || f >= off) return null; const s = spring({ frame: f - on, fps, config: { damping: 11, stiffness: 210 } });
