@@ -24,5 +24,6 @@ for i, a in enumerate((3.4, 3.8, 4.2, 19.3, 21.05, 34.2, 35.5, 37.5, 45.86, 46.4
 add(54.1, ding(1320), .12); add(54.22, ding(1760), .1)
 for i in range(3): add(56.98 + i * .13, beep(480, .08), .1)
 for i, f in enumerate((784, 988, 1175, 1568)): add(59.3 + i * .07, ding(f), .09)
+sf.write(f"{W}/stem.wav", vo + L[:N], sr)   # voice + effects without music, for trim.py
 mix = mu * lv[:, None] + (vo + L[:N])[:, None]; sf.write("../public/coldcall/mix.wav", np.tanh(mix * 1.05), sr); print("mix ok", np.abs(mix).max())
 env = np.array([np.sqrt((vo[int(i / 30 * sr):int((i + 1) / 30 * sr)] ** 2).mean()) for i in range(int(TOT * 30) - 1)]); json.dump([round(float(min(1, x / .16)), 2) for x in env], open("../src/coldcall/env.json", "w"))
