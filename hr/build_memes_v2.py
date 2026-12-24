@@ -21,3 +21,5 @@ for c in p['captions']:
 save('r15',p,[C(0,13.45),m,C(13.86,16.92,still=14.26)])
 p=load('r17'); save('r17',p,[C(33.0,40.55),meme(p)])
 p=load('r20'); save('r20',p,p['parts'],music='Monkeys_Spinning_Monkeys',musicVol=.32,clipVol=1)
+# reel 17, second request: the ORIGINAL reel minus 18-28 s, meme in the pause at 32.5 s (original time), rest kept
+p=load('r17'); m=meme(p); save('r17orig',p,[C(0,17.95),C(27.85,32.5),m,C(32.9,50.5)])
